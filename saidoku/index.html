@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>再読文字トレーニング</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c8361b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="再読文字">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday (study tool for high school students, on a phone)
+   IDEA a kanbun textbook page: white sheet, sumi ink, the teacher's vermilion pen on the 再読文字
+   PICTURE the vertical 白文 with 送り仮名・返り点, large; on home, the board of the 10 characters coloured by progress
+   COLOUR white ground, sumi ink, vermilion (shu) for 再読文字, indigo (ai) for order and the student's marks, gold and green for progress
+   TYPE Noto Serif JP for the text and characters, Noto Sans JP for UI
+   LAYOUT laptop: sheet left, question right; phone: nav, sheet, question, one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#1b1a19,#ece8e1);--sub:light-dark(#5d5955,#a9a39b);--line:light-dark(#e3ded7,#34302c);--sheet:light-dark(#ffffff,#181716);--shu:light-dark(#c8361b,#ff7d60);--shu-soft:light-dark(#fbe6e0,#3a1d16);--ai:light-dark(#233f8c,#8fa8ff);--ai-soft:light-dark(#e6ebf7,#1c2440);--ai-ink:light-dark(#ffffff,#0e1530);--ok:light-dark(#1d7a46,#6fd39a);--ok-soft:light-dark(#e3f3e9,#163025);--kin:light-dark(#a86a00,#f2c45a);--kin-soft:light-dark(#fbf0d9,#33280f);--panel:light-dark(#f5f4f1,#1c1b1a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 'Noto Sans JP',system-ui,sans-serif;overflow-x:clip;margin:0}
+button{font:inherit;color:inherit}
+.band{padding-block:clamp(14px,2.4vw,28px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:0 auto}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px}
+h1{font:700 clamp(26px,4vw,36px)/1.1 'Noto Serif JP',serif;letter-spacing:-.01em;margin:0}
+h1 b{color:var(--shu)}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{border:1.5px solid var(--line);background:var(--sheet);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:500;cursor:pointer}
+nav button[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main.band{padding-top:4px}
+h2{font:700 22px/1.3 'Noto Serif JP',serif;margin:0 0 10px}
+h3{font-size:16px;margin:0 0 8px}
+.lead{color:var(--sub);margin:0 0 14px}
+.two{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.two{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}}
+.panel{background:var(--panel);border-radius:14px;padding:16px}
+.stack{display:grid;gap:14px}
+.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.tile{border:1.5px solid var(--line);border-radius:14px;background:var(--sheet);padding:12px 6px 10px;display:grid;justify-items:center;gap:2px;cursor:pointer;min-height:116px}
+.tile .k{font:700 clamp(40px,7vw,60px)/1 'Noto Serif JP',serif;color:var(--shu)}
+.tile .y{font-size:13px;color:var(--sub);white-space:nowrap}
+.tile .p{font-size:13px;font-weight:700}
+.tile.g3{background:var(--ok-soft);border-color:var(--ok)}.tile.g3 .p{color:var(--ok)}
+.tile.g2{background:var(--kin-soft);border-color:var(--kin)}.tile.g2 .p{color:var(--kin)}
+.tile.g1{background:var(--shu-soft);border-color:var(--shu)}.tile.g1 .p{color:var(--shu)}
+.keys{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--sub);margin-top:10px}
+.keys span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.big{display:block;width:100%;border:0;border-radius:12px;background:var(--shu);color:#fff;font:700 19px/1.3 'Noto Sans JP',sans-serif;padding:16px;cursor:pointer;min-height:56px}
+.btn{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 16px;min-height:46px;font-weight:500;cursor:pointer}
+.btn.pri{background:var(--ai);border-color:var(--ai);color:var(--ai-ink)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.stat{background:var(--bg);border-radius:10px;padding:10px;text-align:center}
+.stat b{display:block;font:700 26px/1.1 'Noto Serif JP',serif;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--sub)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;min-height:44px;min-width:44px;padding:6px 12px;cursor:pointer;font-weight:500}
+.chip.kj{font:700 22px/1 'Noto Serif JP',serif;width:50px}
+.chip[aria-pressed=true]{border-color:var(--shu);background:var(--shu-soft);color:var(--shu)}
+.sheet{background:var(--sheet);border:1.5px solid var(--line);border-radius:14px;padding:18px 10px 14px;display:flex;flex-direction:row-reverse;justify-content:center;gap:clamp(10px,3vw,28px);min-height:300px}
+.kb{display:flex;flex-direction:row-reverse;font-family:'Noto Serif JP',serif}
+.col{display:flex;flex-direction:column;align-items:center;border-left:1px solid var(--line);border-right:1px solid var(--line);padding:.2em 0}
+.c{position:relative;width:2.6em;display:flex;justify-content:center;align-items:flex-start;padding:.08em 0 0;border:0;background:none;font:inherit;color:inherit}
+button.c{cursor:pointer;border-radius:6px}
+button.c:hover{background:var(--ai-soft)}
+.g{line-height:1;font-weight:500}
+.c.p .g{line-height:1}
+.c.sai .g{color:var(--shu);font-weight:700}
+.c.x .g{color:var(--sub)}
+.c.lit{background:var(--kin-soft);border-radius:6px}
+.c.pick{background:var(--ai-soft);border-radius:6px}
+.blank{display:inline-grid;place-items:center;width:1em;height:1em;border:2px dashed var(--shu);border-radius:4px;font-size:.8em;color:var(--shu)}
+.ok,.ol{position:absolute;font-size:.4em;writing-mode:vertical-rl;line-height:1.05;white-space:nowrap;top:.85em;font-family:'Noto Sans JP',sans-serif;font-weight:500}
+.ok{left:calc(50% + 1.35em)}
+.ol{right:calc(50% + 1.35em);top:.5em;color:var(--shu)}
+.qm{color:var(--ai);font-weight:700}
+.kt{position:absolute;font-size:.36em;right:calc(50% + 1.45em);top:1.9em;line-height:1;font-family:'Noto Sans JP',sans-serif;font-weight:700;white-space:nowrap}
+.kt.u{color:var(--ai)}
+.kt.slot{width:1.4em;height:1.4em;border:1.5px dashed var(--sub);border-radius:3px;top:1.6em;display:grid;place-items:center}
+.no{position:absolute;font-size:.3em;right:calc(50% + 3.4em);top:.2em;display:flex;flex-direction:column;gap:.15em;font-family:'Noto Sans JP',sans-serif}
+.no i{font-style:normal;display:grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;background:var(--ai);color:var(--ai-ink);font-weight:700}
+.kd{writing-mode:vertical-rl;font:500 clamp(17px,3.6vw,20px)/1.9 'Noto Serif JP',serif;margin:0;padding:.2em .3em;border-right:2px solid var(--ai);max-height:380px}
+.src{font-size:13px;color:var(--sub);margin:8px 2px 0}
+.togs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tog{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;min-height:44px;padding:6px 12px;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:15px}
+.tog::before{content:"";width:14px;height:14px;border-radius:4px;border:2px solid var(--sub);flex:none}
+.tog[aria-pressed=true]{border-color:var(--ai)}
+.tog[aria-pressed=true]::before{background:var(--ai);border-color:var(--ai)}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:4px 0 12px}
+.bar i{display:block;height:100%;background:var(--ai)}
+.qhead{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--sub);flex-wrap:wrap}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--ai);background:var(--ai-soft);border-radius:6px;padding:1px 8px}
+.q{font:700 19px/1.55 'Noto Serif JP',serif;margin:8px 0 12px}
+.q small{display:block;font:400 15px/1.6 'Noto Sans JP',sans-serif;color:var(--sub);margin-top:4px}
+.opts{display:grid;gap:8px}
+.opt{min-height:48px;text-align:left;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-size:16px;line-height:1.45}
+.opt.kj{font:700 24px/1 'Noto Serif JP',serif;text-align:center}
+.opts.k4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.opt.right{border-color:var(--ok);color:var(--ok);font-weight:700;background:var(--ok-soft)}
+.opt.wrong{border-color:var(--shu);color:var(--shu);text-decoration:line-through}
+.seq{display:flex;flex-wrap:wrap;gap:6px;min-height:40px;align-items:center;margin:6px 0 10px;font:700 20px/1 'Noto Serif JP',serif}
+.seq span{background:var(--ai-soft);color:var(--ai);border-radius:8px;padding:6px 8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fb{border-radius:12px;padding:14px;margin-top:12px;background:var(--panel);border-left:5px solid var(--sub)}
+.fb.good{border-left-color:var(--ok)}
+.fb.bad{border-left-color:var(--shu)}
+.fb b.h{display:block;font-size:18px;margin-bottom:4px}
+.fb.good b.h{color:var(--ok)}.fb.bad b.h{color:var(--shu)}
+.fb p{margin:6px 0 0}
+.order b{color:var(--shu)}
+.card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:center}
+.card .k{font:700 clamp(72px,12vw,110px)/1 'Noto Serif JP',serif;color:var(--shu);grid-row:span 3}
+.card .r{font:700 24px/1.3 'Noto Serif JP',serif}
+.card .m{font-size:17px}
+.card .n{font-size:15px;color:var(--sub)}
+.ex{display:grid;gap:10px}
+.box{background:var(--panel);border-radius:12px;padding:12px 14px;margin-top:10px}
+.box h3{margin:0 0 4px}
+.box p{margin:0}
+.go{margin:6px 0 0;padding-left:1.2em}
+.go li{margin:2px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.kj{font:700 22px/1 'Noto Serif JP',serif;color:var(--shu)}
+.meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden;min-width:60px}
+.meter i{display:block;height:100%}
+.scroll{overflow-x:auto}
+.note{font-size:13px;color:var(--sub);margin:12px 0 0}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+@media(max-width:600px){.board{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.tile{min-height:92px;padding:8px 2px}.tile .y{font-size:11px;white-space:normal;text-align:center;line-height:1.2}.opts.k4{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:14px}}
+</style>
+<style>html,body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+  <h1>再読文字<b>トレーニング</b></h1>
+  <nav id="nav">
+    <button data-go="home">ホーム</button><button data-go="learn">まなぶ</button><button data-go="drill">ドリル</button><button data-go="test">まとめテスト</button><button data-go="rec">記録</button>
+  </nav>
+</div></header>
+<main class="band"><div class="wrap" id="view"></div></main>
+
+<script>
+{
+const S=[{"id":"u1","src":"杜甫「月夜」","c":[{"k":"未","r":"ダ","kt":"レ","s":1},{"k":"解","r":"セ","kt":"レ"},{"k":"憶","r":"おもフヲ","kt":"二"},{"k":"長"},{"k":"安","r":"ヲ","kt":"一"},{"p":"。"}],"q":[[0,0],[3,0],[4,0],[2,0],[1,0],[0,1]],"kd":"未だ長安を憶ふを解せず。","tr":"（子どもたちは）まだ、長安にいる父のことを思いやることもわからない。","tn":["（子どもたちは）もう、長安にいる父のことを思いやることがわかっている。","（子どもたちは）今にも、長安にいる父のことを思いやろうとしている。","（子どもたちは）どうして長安にいる父のことを思いやらないのか。"],"kn":["未だ長安を憶ふを解す。","未だ解せず長安を憶ふ。","将に長安を憶ふを解せんとす。"],"note":"2回目の「ず」は字そのものの読みなので、左に送り仮名はありません。"},{"id":"m1","src":"陶潜「帰去来辞」","c":[{"k":"田"},{"k":"園"},{"k":"将","r":"ニ","kt":"レ","s":1},{"k":"蕪","r":"あレナント"},{"p":"。"}],"q":[[0,0],[1,0],[2,0],[3,0],[2,1]],"kd":"田園将に蕪れなんとす。","tr":"田畑も庭も、今にも荒れはてようとしている。","tn":["田畑も庭も、まだ荒れはてていない。","田畑も庭も、当然荒れはてるべきだ。","田畑も庭も、ちょうど荒れはてたようだ。"],"kn":["田園将に蕪る。","田園当に蕪るべし。","田園未だ蕪れず。"],"note":"2回目の「す」も字そのものの読みなので、左に送り仮名はありません。「蕪れなん」の「なん」が「将」へ続きます。"},{"id":"m2","src":"『論語』泰伯","c":[{"k":"鳥"},{"k":"之"},{"k":"将","r":"ニ","l":"ルヤ","kt":"レ","s":1},{"k":"死","r":"セント"},{"p":"、"},{"k":"其","r":"ノ"},{"k":"鳴","r":"ク"},{"k":"也"},{"k":"哀","r":"シ"},{"p":"。"}],"q":[[0,0],[1,0],[2,0],[3,0],[2,1],[5,0],[6,0],[7,0],[8,0]],"kd":"鳥の将に死せんとするや、其の鳴くや哀し。","tr":"鳥が今にも死のうとするとき、その鳴き声は悲しい。","tn":["鳥がまだ死なないうちは、その鳴き声は悲しい。","鳥は当然死ぬべきなので、その鳴き声は悲しい。","鳥がちょうど死んだように、その鳴き声は悲しい。"],"kn":["鳥の将に死するや、其の鳴くや哀し。","鳥の当に死すべきや、其の鳴くや哀し。","鳥の未だ死せざるや、其の鳴くや哀し。"],"note":"2回目の「す」に「るや」がついて「するや」。左の「ルヤ」がその送り仮名です。"},{"id":"k1","src":"『戦国策』斉策","c":[{"k":"引","r":"キテ","kt":"レ"},{"k":"酒","r":"ヲ"},{"k":"且","r":"ニ","kt":"レ","s":1},{"k":"飲","r":"マント","kt":"レ"},{"k":"之","r":"ヲ"},{"p":"。"}],"q":[[1,0],[0,0],[2,0],[4,0],[3,0],[2,1]],"kd":"酒を引きて且に之を飲まんとす。","tr":"酒を手もとに引き寄せて、今にもそれを飲もうとした。","tn":["酒を手もとに引き寄せて、そのうえそれを飲んだ。","酒を手もとに引き寄せて、まだそれを飲まなかった。","酒を手もとに引き寄せて、当然それを飲むべきだ。"],"kn":["酒を引きて且に之を飲む。","酒を引きて且つ之を飲む。","酒を引きて且に之を飲むべし。"],"note":"「且」は再読しないで「かつ（そのうえ）」と読むこともあります。ここは下が「飲まんとす」と続くので再読文字です。"},{"id":"t1","src":"陶潜「雑詩」","c":[{"k":"及","r":"ンデ","kt":"レ"},{"k":"時","r":"ニ"},{"k":"当","r":"ニ","l":"シ","kt":"二","s":1},{"k":"勉"},{"k":"励","r":"ス","kt":"一"},{"p":"。"}],"q":[[1,0],[0,0],[2,0],[3,0],[4,0],[2,1]],"kd":"時に及んで当に勉励すべし。","tr":"よい時をのがさず、当然つとめはげむべきだ。","tn":["よい時をのがさず、今にもつとめはげもうとしている。","よい時をのがして、まだつとめはげまない。","どうしてよい時をのがさず、つとめはげまないのか。"],"kn":["時に及んで当に勉励す。","時に及んで将に勉励せんとす。","時に及んで宜しく勉励すべし。"],"note":"「当」は当然・義務の「まさに…べし」。同じ読みの「応」（きっと…だろう）と区別しましょう。"},{"id":"o1","src":"韓愈「左遷至藍関示姪孫湘」","c":[{"k":"汝","r":"なんぢノ"},{"k":"遠","r":"ク"},{"k":"来","r":"タル"},{"p":"、"},{"k":"応","r":"ニ","l":"シ","kt":"レ","s":1},{"k":"有","r":"ル","kt":"レ"},{"k":"意"},{"p":"。"}],"q":[[0,0],[1,0],[2,0],[4,0],[6,0],[5,0],[4,1]],"kd":"汝の遠く来たる、応に意有るべし。","tr":"おまえがはるばる来たのは、きっと何か考えがあるのだろう。","tn":["おまえがはるばる来たのは、当然考えを持つべきだからだ。","おまえがはるばる来たのは、まだ何の考えもないからだ。","おまえがはるばる来たのは、今にも考えを持とうとしているからだ。"],"kn":["汝の遠く来たる、応に意有り。","汝の遠く来たる、将に意有らんとす。","汝の遠く来たる、未だ意有らず。"],"note":"「応」は推量の「まさに…べし（きっと…だろう）」。"},{"id":"o2","src":"韋応物「秋夜寄丘二十二員外」","c":[{"k":"幽"},{"k":"人"},{"k":"応","r":"ニ","l":"シ","kt":"レ","s":1},{"k":"未","r":"ダ","l":"ル","kt":"レ","s":1},{"k":"眠","r":"ラ"},{"p":"。"}],"q":[[0,0],[1,0],[2,0],[3,0],[4,0],[3,1],[2,1]],"kd":"幽人応に未だ眠らざるべし。","tr":"世を離れて静かに暮らすあなたは、きっとまだ眠っていないだろう。","tn":["世を離れて静かに暮らすあなたは、きっともう眠っているだろう。","世を離れて静かに暮らすあなたは、当然まだ眠るべきではない。","世を離れて静かに暮らすあなたは、今にも眠ろうとしている。"],"kn":["幽人応に未だ眠らず。","幽人未だ応に眠るべからず。","幽人応に眠らざるべし。"],"note":"再読文字が2つ続く文。「未」の2回目「ず」は下の「べし」に続くので「ざる」になります。左の「ル」がその送り仮名です。"},{"id":"u2","src":"『史記』項羽本紀","c":[{"k":"未","r":"ダ","kt":"レ","s":1},{"k":"得","kt":"下"},{"k":"与","kt":"二"},{"k":"項"},{"k":"羽","kt":"一"},{"k":"相"},{"k":"見","r":"まみユルヲ","kt":"上"},{"p":"。"}],"q":[[0,0],[3,0],[4,0],[2,0],[5,0],[6,0],[1,0],[0,1]],"kd":"未だ項羽と相見ゆるを得ず。","tr":"まだ項羽と会うことができない。","tn":["もう項羽と会うことができた。","今にも項羽と会おうとしている。","どうして項羽と会わないのか。"],"kn":["未だ項羽と相見ゆるを得。","未だ相見ゆるを得ず項羽と。","将に項羽と相見ゆるを得んとす。"],"note":"「上・下」と「一・二」が組み合わさった文。「一・二」をはさんで読んでから「上・下」へ返ります。"},{"id":"y1","src":"『孟子』離婁上","c":[{"k":"惟","r":"たダ"},{"k":"仁"},{"k":"者","r":"ノミ"},{"k":"宜","r":"シク","l":"シ","kt":"レ","s":1},{"k":"在","r":"ル","kt":"二"},{"k":"高"},{"k":"位","r":"ニ","kt":"一"},{"p":"。"}],"q":[[0,0],[1,0],[2,0],[3,0],[5,0],[6,0],[4,0],[3,1]],"kd":"惟だ仁者のみ宜しく高位に在るべし。","tr":"ただ仁徳のある人だけが、高い地位にいるのがよい。","tn":["ただ仁徳のある人だけが、まだ高い地位にいない。","ただ仁徳のある人だけが、今にも高い地位につこうとしている。","どうして仁徳のある人だけが高い地位にいないのか。"],"kn":["惟だ仁者のみ宜しく高位に在り。","惟だ仁者のみ須らく高位に在るべし。","惟だ仁者のみ宜しく在るべし高位に。"],"note":"「宜」は適当の「よろしく…べし（…するのがよい）」。"},{"id":"s1","src":"李白「将進酒」","c":[{"k":"人"},{"k":"生"},{"k":"得","r":"シトキ","kt":"レ"},{"k":"意","r":"ヲ"},{"k":"須","r":"ラク","l":"シ","kt":"レ","s":1},{"k":"尽","r":"クス","kt":"レ"},{"k":"歓","r":"ビヲ"},{"p":"。"}],"q":[[0,0],[1,0],[3,0],[2,0],[4,0],[6,0],[5,0],[4,1]],"kd":"人生意を得しとき須らく歓びを尽くすべし。","tr":"人生で思いどおりになったときは、ぜひとも楽しみを味わいつくすべきだ。","tn":["人生で思いどおりになったときも、まだ楽しみを味わいつくしていない。","人生で思いどおりになったときは、今にも楽しみを味わいつくそうとする。","人生で思いどおりになったときは、ちょうど楽しみを味わいつくしたようだ。"],"kn":["人生意を得しとき須らく歓びを尽くす。","人生意を得しとき宜しく歓びを尽くすべし。","人生須らく意を得しとき歓びを尽くすべし。"],"note":"「須」は必要の「すべからく…べし（ぜひ…する必要がある）」。"},{"id":"s2","src":"","c":[{"k":"須","r":"ラク","l":"シ","kt":"三","s":1},{"k":"常","r":"ニ"},{"k":"思","r":"フ","kt":"二"},{"k":"病"},{"k":"苦","r":"ノ"},{"k":"時","r":"ヲ","kt":"一"},{"p":"。"}],"q":[[0,0],[1,0],[3,0],[4,0],[5,0],[2,0],[0,1]],"kd":"須らく常に病苦の時を思ふべし。","tr":"ふだんから、病気で苦しんだときのことを、ぜひ思い出す必要がある。","tn":["ふだんから、病気で苦しんだときのことを、まだ思い出さない。","ふだんから、病気で苦しんだときのことを、今にも思い出そうとしている。","どうしてふだんから、病気で苦しんだときのことを思い出さないのか。"],"kn":["須らく常に病苦の時を思ふ。","宜しく常に病苦の時を思ふべし。","須らく常に思ふべし病苦の時を。"],"note":"「三・二・一」の返り点。一→二→三の順に返ります。"},{"id":"n1","src":"『論語』先進","c":[{"k":"過","r":"ギタルハ"},{"k":"猶","r":"ホ","l":"シ","kt":"レ","s":1},{"k":"不","r":"ルガ","kt":"レ"},{"k":"及","r":"バ"},{"p":"。"}],"q":[[0,0],[1,0],[3,0],[2,0],[1,1]],"kd":"過ぎたるは猶ほ及ばざるがごとし。","tr":"やりすぎは、ちょうど足りないのと同じようなものだ。","tn":["やりすぎは、まだ足りないということだ。","やりすぎは、当然足りないはずだ。","やりすぎは、足りないよりずっとよい。"],"kn":["過ぎたるは猶ほ及ばず。","過ぎたるは未だ及ばず。","過ぎたるは猶ほ及ぶがごとし。"],"note":"2回目の「ごとし」の前に「が」が入ります（「及ばざるがごとし」）。"},{"id":"n2","src":"『説苑』政理","c":[{"k":"孔"},{"k":"子","r":"ハ"},{"k":"猶","r":"ホ","l":"キ","kt":"二","s":1},{"k":"江"},{"k":"海","r":"ノ","kt":"一"},{"k":"也"},{"p":"。"}],"q":[[0,0],[1,0],[2,0],[3,0],[4,0],[2,1],[5,0]],"kd":"孔子は猶ほ江海のごときなり。","tr":"孔子は、ちょうど大河や海のようなものだ。","tn":["孔子は、まだ大河や海に及ばない。","孔子は、今にも大河や海になろうとしている。","孔子は、当然大河や海のようであるべきだ。"],"kn":["孔子は猶ほ江海なり。","孔子は当に江海なるべし。","孔子は未だ江海ならざるなり。"],"note":"「ごとし」が「なり」に続くので「ごとき」。左の「キ」がその送り仮名です。"},{"id":"r1","src":"『孟子』公孫丑上","c":[{"k":"由","r":"ホ","l":"シ","kt":"二","s":1},{"k":"弓"},{"k":"人","r":"ニシテ"},{"k":"而","x":1},{"k":"恥","r":"ヅルガ","kt":"一レ"},{"k":"為","r":"ル","kt":"レ"},{"k":"弓","r":"ヲ"},{"p":"。"}],"q":[[0,0],[1,0],[2,0],[6,0],[5,0],[4,0],[0,1]],"kd":"由ほ弓人にして弓を為るを恥づるがごとし。","tr":"ちょうど、弓を作る職人でありながら、弓を作ることを恥じるようなものだ。","tn":["弓を作る職人なので、当然弓を作ることを恥じるべきだ。","弓を作る職人なのに、まだ弓を作ることを恥じていない。","弓を作る職人は、今にも弓を作ることを恥じようとしている。"],"kn":["由ほ弓人にして弓を為るを恥づ。","由りて弓人にして弓を為るを恥づ。","由ほ弓人にして恥ぢて弓を為るがごとし。"],"note":"「由」は「猶」と同じ読み・意味（発展）。「而」は置き字で読みません。「一レ」は、レ点で返ってから二へ返る印です。"},{"id":"h1","src":"『論語』公冶長","c":[{"k":"盍","r":"ゾ","l":"ル","kt":"三","s":1},{"k":"各","r":"おのおの"},{"k":"言","r":"ハ","kt":"二"},{"k":"爾","r":"なんぢノ"},{"k":"志","r":"ヲ","kt":"一"},{"p":"。"}],"q":[[0,0],[1,0],[3,0],[4,0],[2,0],[0,1]],"kd":"盍ぞ各爾の志を言はざる。","tr":"どうしてそれぞれ自分の志を言わないのか（言ってみなさい）。","tn":["それぞれ自分の志をまだ言っていない。","それぞれ自分の志を当然言うべきだ。","それぞれ自分の志を今にも言おうとしている。"],"kn":["盍ぞ各爾の志を言ふ。","盍ぞ各爾の志を言はず。","何ぞ各爾の志を言はんや。"],"note":"「盍」は「何不（なんぞ…ざる）」の2字を1字にした字。2回目は「ざる」（連体形）で結びます。"}];
+const R={未:['いまだ…ず','まだ…ない','2回目は打消の「ず」。下に続くと「ざる」などに形が変わる。'],将:['まさに…す','今にも…しようとする','「まさに…（せ）んとす」の形になることが多い。「且」と同じ。'],且:['まさに…す','今にも…しようとする','「将」と同じ。再読しないときは「かつ（そのうえ）」と読む。'],当:['まさに…べし','当然…すべきだ','当然・義務。読みは「応」と同じで、意味がちがう。'],応:['まさに…べし','きっと…だろう','推量。読みは「当」と同じで、意味がちがう。'],宜:['よろしく…べし','…するのがよい','適当。「須」と区別する。'],須:['すべからく…べし','ぜひ…する必要がある','必要。「宜」と区別する。'],猶:['なほ…ごとし','ちょうど…のようだ','比況。「ごとし」は下に続いて「ごとき」などになる。「由」と同じ。'],由:['なほ…ごとし','ちょうど…のようだ','「猶」と同じ読み・意味（発展）。'],盍:['なんぞ…ざる','どうして…しないのか（…すればよい）','「何不」の2字を1字にした字。']};
+const CH=['未','将','且','当','応','宜','須','猶','由','盍'];
+const GO={u1:['解＝わかる、理解する','憶＝思いやる、気にかける','長安＝唐の都'],m1:['田園＝田畑と庭','蕪＝荒れる'],m2:['将死＝今にも死のうとする','哀＝悲しい'],k1:['引＝引き寄せる','之＝これ（酒をさす）'],t1:['及時＝よい時をのがさない','勉励＝つとめはげむ'],o1:['汝＝おまえ','遠来＝遠くから来る','意＝考え、つもり'],o2:['幽人＝世を離れて静かに暮らす人'],u2:['得＝…できる','相見＝面会する'],y1:['惟＝ただ','仁者＝仁徳を身につけた人','高位＝高い地位'],s1:['得意＝思いどおりになる','歓＝楽しみ','尽＝つくす、味わいつくす'],s2:['常＝ふだんから','病苦＝病気の苦しみ'],n1:['過＝やりすぎる','不及＝足りない、届かない'],n2:['江海＝大河（長江）と海','也＝…である'],r1:['弓人＝弓を作る職人','而＝置き字（ここでは「…なのに」の意味をそえる）','為＝作る'],h1:['各＝それぞれ','爾＝おまえたち','志＝こころざし']};
+function imiHtml(s){const sai=s.c.filter(c=>c.s).map(c=>`<li><b style="color:var(--shu)">${esc(c.k)}</b>＝${R[c.k][0]}（${R[c.k][1]}）</li>`).join('');return `<ul class="go">${sai}${(GO[s.id]||[]).map(g=>`<li>${esc(g)}</li>`).join('')}</ul>`}
+const GR=[['未'],['将','且'],['当'],['応'],['宜'],['須'],['猶','由'],['盍']];
+const READS=['いまだ…ず','まさに…す','まさに…べし','よろしく…べし','すべからく…べし','なほ…ごとし','なんぞ…ざる'];
+const MEANS=['まだ…ない','今にも…しようとする','当然…すべきだ','きっと…だろう','…するのがよい','ぜひ…する必要がある','ちょうど…のようだ','どうして…しないのか（…すればよい）'];
+const PAIRS={未:['ダ',''],将:['ニ',''],当:['ニ','シ'],宜:['シク','シ'],須:['ラク','シ'],猶:['ホ','シ'],盍:['ゾ','ル']};
+const MARKS=['レ','一','二','三','上','下','一レ','×'];
+const T=[{id:'yomi',n:'読み方',lv:'基礎'},{id:'imi',n:'意味',lv:'基礎'},{id:'pos',n:'2回目の位置',lv:'基礎'},{id:'jun',n:'読む順番',lv:'標準'},{id:'kd',n:'書き下し',lv:'標準'},{id:'yaku',n:'現代語訳',lv:'標準'},{id:'kubetsu',n:'似た字の区別',lv:'受験'},{id:'ten',n:'返り点・送り仮名',lv:'受験'}];
+const TN=Object.fromEntries(T.map(t=>[t.id,t]));
+const ITEMS=[];S.forEach((s,si)=>s.c.forEach((c,i)=>{if(c.s)ITEMS.push({si,i,k:c.k})}));
+const KEY='saidoku-train-v1';
+let D={st:{},rv:[],days:[]};
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.st)D=Object.assign(D,v)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+const st={v:'home',ch:'未',ex:{},dch:'mix',dt:'any',quiz:null,anim:null,reset:false};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function acc(k,t){const s=D.st[k]||{};let r=0,n=0;Object.entries(s).forEach(([tt,v])=>{if(!t||tt===t){r+=v[0];n+=v[1]}});return n?{r,n,p:Math.round(r/n*100)}:{r:0,n:0,p:null}}
+function accType(t){let r=0,n=0;CH.forEach(k=>{const v=(D.st[k]||{})[t];if(v){r+=v[0];n+=v[1]}});return n?{r,n,p:Math.round(r/n*100)}:{r:0,n:0,p:null}}
+function streak(){const s=new Set(D.days);let n=0;const d=new Date();if(!s.has(today()))d.setDate(d.getDate()-1);for(;;){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(!s.has(k))break;n++;d.setDate(d.getDate()-1)}return n}
+function nos(s){const no={};s.q.forEach(([ix],n)=>{(no[ix]=no[ix]||[]).push(n+1)});return no}
+function second(s,i){const c=s.c[i];return R[c.k][0].split('…')[1]}
+function orderText(s){return s.q.map(([ix,sec])=>{const c=s.c[ix];return c.s?`<b>${esc(c.k)}${sec?'②':'①'}</b>`:esc(c.k)}).join(' → ')}
+/* 縦書きの本文 */
+function sheet(s,o={}){
+  const no=o.no||(o.showNo?nos(s):{});
+  let tot=0;
+  const cells=s.c.map((c,ix)=>{
+    if(c.p){tot+=.75;return `<div class="c p" style="height:.75em"><span class="g">${c.p}</span></div>`}
+    const hideK=o.hideOk||ix===o.blank;
+    const qm=ix===o.qmark;
+    const r=hideK?'':qm?'？':(c.r||''),l=hideK?'':qm?'？':(c.l||'');
+    const h=Math.max(1.35,.45+Math.max(r.length,l.length)*.43);tot+=h;
+    const tag=o.tap&&!c.p?'button':'div';
+    const cls=['c',c.s&&ix!==o.blank?'sai':'',c.x?'x':'',o.lit===ix?'lit':'',(o.picked||[]).includes(ix)?'pick':''].join(' ');
+    let kt='';
+    if(o.user){const u=o.user[ix];kt=u?`<span class="kt u">${esc(u)}</span>`:`<span class="kt slot"></span>`}
+    else if(!o.hideKt&&c.kt)kt=`<span class="kt">${esc(c.kt)}</span>`;
+    const ns=no[ix]?`<span class="no">${no[ix].map(n=>`<i>${n}</i>`).join('')}</span>`:'';
+    return `<${tag} class="${cls}" ${tag==='button'?`data-cell="${ix}" aria-label="${esc(c.k)}"`:''} style="height:${h.toFixed(2)}em"><span class="g">${ix===o.blank?'<span class="blank">□</span>':esc(c.k)}</span>`+
+      (r?`<span class="ok${qm?' qm':''}">${esc(r)}</span>`:'')+(l?`<span class="ol${qm?' qm':''}">${esc(l)}</span>`:'')+kt+ns+`</${tag}>`;
+  }).join('');
+  const k=Math.max(24,Math.min(48,420/tot));
+  return `<div class="sheet"><div class="kb" style="font-size:${k.toFixed(1)}px"><div class="col">${cells}</div></div>${o.kd?`<p class="kd">${esc(s.kd)}</p>`:''}</div>`+
+    (s.src?`<p class="src">出典：${esc(s.src)}</p>`:'');
+}
+/* 問題をつくる */
+function makeQ(type,item){
+  const s=S[item.si],c=s.c[item.i],k=c.k,q={type,si:item.si,i:item.i,k};
+  if(type==='yomi'){q.p=`朱の字「${k}」の読み方は？`;q.opts=shuf([R[k][0],...shuf(READS.filter(x=>x!==R[k][0])).slice(0,3)]);q.a=R[k][0]}
+  if(type==='imi'){q.p=`この文の「${k}」の意味は？`;q.opts=shuf([R[k][1],...shuf(MEANS.filter(x=>x!==R[k][1])).slice(0,3)]);q.a=R[k][1]}
+  if(type==='pos'){const j=s.q.findIndex(([ix,sec])=>ix===item.i&&sec);q.p=`「${k}」の2回目の読み「${second(s,item.i)}」は、どの字を読んだすぐあと？`;q.hint='本文の字をタップしよう。';q.a=s.q[j-1][0]}
+  if(type==='jun'){q.p='読む順に、字をタップしよう。';q.hint='再読文字は2回タップします。読まない字（置き字）はタップしません。';q.a=s.q.map(x=>x[0]).join(',')}
+  if(type==='kd'){q.p='正しい書き下し文は？';q.opts=shuf([s.kd,...s.kn]);q.a=s.kd}
+  if(type==='yaku'){q.p='この文の現代語訳として正しいものは？';q.opts=shuf([s.tr,...s.tn]);q.a=s.tr}
+  if(type==='kubetsu'){q.p='□に入る再読文字は？';q.hint='訳：'+s.tr;const g=GR.find(g=>g.includes(k));q.opts=shuf([k,...shuf(GR.filter(x=>x!==g)).slice(0,3).map(pick)]);q.a=k}
+  if(type==='ten'){
+    if(Math.random()<.5){q.sub='kaeri';q.p='書き下し文に合うように、返り点をつけよう。';q.hint=s.kd;q.a=s.c.map(c=>c.p?'':(c.kt||'')).join(',');q.user={};q.mark='レ'}
+    else{q.sub='okuri';q.p=`「${k}」の送り仮名（右・左）として正しいものは？`;q.hint='書き下し文：'+s.kd;const fm=(r,l)=>`右「${r}」・左${l?`「${l}」`:'なし'}`;const a=fm(c.r||'',c.l||'');const others=shuf(Object.values(PAIRS).map(p=>fm(p[0],p[1])).filter(x=>x!==a));q.opts=shuf([a,...[...new Set(others)].slice(0,3)]);q.a=a}
+  }
+  return q;
+}
+function itemsFor(ch){return ch==='mix'?ITEMS:ITEMS.filter(x=>x.k===ch)}
+function weakPick(n){
+  const out=[];const rv=shuf(D.rv).slice(0,2);rv.forEach(r=>out.push(makeQ(r.t,ITEMS.find(x=>x.si===r.si&&x.i===r.i)||pick(ITEMS))));
+  const w=ITEMS.map(it=>{const a=acc(it.k);return{it,w:a.n?1.2-a.r/a.n:1.4}});
+  while(out.length<n){let t=Math.random()*w.reduce((a,b)=>a+b.w,0);const x=w.find(v=>(t-=v.w)<=0)||w[0];out.push(makeQ(pick(T).id,x.it))}
+  return out;
+}
+function startQuiz(mode,list){st.quiz={mode,list,n:0,right:0,ans:null,res:[]};st.v='quiz';render()}
+function record(q,ok){
+  const s=D.st[q.k]=D.st[q.k]||{};const v=s[q.type]=s[q.type]||[0,0];v[1]++;if(ok)v[0]++;
+  const t=today();if(!D.days.includes(t))D.days.push(t);D.days=D.days.slice(-400);
+  const r=D.rv.find(x=>x.si===q.si&&x.i===q.i&&x.t===q.type);
+  if(!ok){if(r)r.c=0;else D.rv.push({si:q.si,i:q.i,t:q.type,c:0})}
+  else if(r){r.c++;if(r.c>=2)D.rv=D.rv.filter(x=>x!==r)}
+  save();
+}
+function answer(val){
+  const z=st.quiz,q=z.list[z.n];if(z.ans!==null)return;
+  z.ans=val;const ok=String(val)===String(q.a);if(ok)z.right++;z.res.push({k:q.k,ok,type:q.type});record(q,ok);render();
+}
+/* 画面 */
+function vHome(){
+  const tiles=CH.map(k=>{const a=acc(k);const g=a.p===null?'':a.p>=85?'g3':a.p>=60?'g2':'g1';return `<button class="tile ${g}" data-learn="${k}"><span class="k">${k}</span><span class="y">${R[k][0]}</span><span class="p">${a.p===null?'まだ':a.p+'%'}</span></button>`}).join('');
+  let tot=0,r=0;CH.forEach(k=>{const a=acc(k);tot+=a.n;r+=a.r});
+  return `<div class="two"><section><h2>10字の進み具合</h2><div class="board">${tiles}</div>
+  <div class="keys"><span style="--c:var(--ok)">85%以上</span><span style="--c:var(--kin)">60〜84%</span><span style="--c:var(--shu)">60%未満</span><span style="--c:var(--line)">まだ解いていない</span></div>
+  <p class="note">字をタップすると「まなぶ」でその字の説明と例文が見られます。</p></section>
+  <section class="panel"><h2>今日の5問</h2><p class="lead">まちがえた問題と、苦手な字から出します。</p><button class="big" data-act="today">今日の5問をはじめる</button>
+  <div class="stats"><div class="stat"><b>${streak()}</b><span>連続日数</span></div><div class="stat"><b>${tot?Math.round(r/tot*100)+'%':'―'}</b><span>正答率</span></div><div class="stat"><b>${D.rv.length}</b><span>復習リスト</span></div></div>
+  ${D.rv.length?`<button class="btn" style="width:100%;margin-top:12px" data-act="review">復習リストだけ解く（${D.rv.length}問）</button>`:''}</section></div>`;
+}
+function vLearn(){
+  const k=st.ch;const exs=S.map((s,si)=>({s,si})).filter(x=>x.s.c.some(c=>c.s&&c.k===k));
+  const tabs=CH.map(c=>`<button class="chip kj" aria-pressed="${c===k}" data-ch="${c}">${c}</button>`).join('');
+  const same=GR.find(g=>g.includes(k)).filter(x=>x!==k);
+  return `<div class="chips" style="margin-bottom:14px">${tabs}</div>
+  <div class="two"><section class="panel"><div class="card"><span class="k">${k}</span><span class="r">${R[k][0]}</span><span class="m">${R[k][1]}</span><span class="n">${R[k][2]}</span></div>
+  ${same.length?`<p class="note">同じ読み・意味：${same.join('・')}</p>`:''}
+  <div class="row" style="margin-top:14px"><button class="btn pri" data-drillch="${k}">「${k}」のドリル（10問）</button></div></section>
+  <section class="ex"><h2>例文（${exs.length}）</h2>${exs.map(({s,si})=>{const e=st.ex[si]||{ok:true,kt:true,no:false,kd:false,imi:true,yk:true};const lit=st.anim&&st.anim.si===si?st.anim:null;
+    const no=lit?s.q.slice(0,lit.step+1).reduce((m,[ix],n)=>{(m[ix]=m[ix]||[]).push(n+1);return m},{}):null;
+    return `<div>${sheet(s,{hideOk:!e.ok,hideKt:!e.kt,showNo:e.no,kd:e.kd,no:no||undefined,lit:lit?s.q[lit.step][0]:undefined})}
+    <div class="togs">${[['ok','送り仮名'],['kt','返り点'],['no','読む順番'],['kd','書き下し文'],['imi','意味'],['yk','口語訳']].map(([f,n])=>`<button class="tog" aria-pressed="${e[f]}" data-tog="${si}:${f}">${n}</button>`).join('')}<button class="btn pri" data-anim="${si}">読む順に光らせる</button></div>
+    ${e.no||lit?`<p class="order">読む順番：${orderText(s)}</p>`:''}${e.imi?`<div class="box"><h3>意味</h3>${imiHtml(s)}</div>`:''}${e.yk?`<div class="box"><h3>口語訳</h3><p>${esc(s.tr)}</p></div>`:''}</div>`}).join('')}</section></div>`;
+}
+function vDrill(){
+  return `<div class="two"><section class="panel stack"><div><h2>ドリル</h2><p class="lead">字と問題の型を選んで10問。</p></div>
+  <div><h3>字</h3><div class="chips"><button class="chip" aria-pressed="${st.dch==='mix'}" data-dch="mix">ミックス</button>${CH.map(c=>`<button class="chip kj" aria-pressed="${st.dch===c}" data-dch="${c}">${c}</button>`).join('')}</div></div>
+  <div><h3>問題の型</h3><div class="chips"><button class="chip" aria-pressed="${st.dt==='any'}" data-dt="any">おまかせ</button>${T.map(t=>`<button class="chip" aria-pressed="${st.dt===t.id}" data-dt="${t.id}">${t.n}<small style="color:var(--sub)">・${t.lv}</small></button>`).join('')}</div></div>
+  <button class="big" data-act="drill">10問はじめる</button></section>
+  <section><h2>問題の型</h2><div class="scroll"><table><thead><tr><th>型</th><th>やること</th><th>レベル</th></tr></thead><tbody>
+  ${[['読み方','朱の字の読みを選ぶ'],['意味','再読文字の意味を選ぶ'],['2回目の位置','2回目をどこで読むかタップ'],['読む順番','字を読む順にタップ'],['書き下し','正しい書き下し文を選ぶ'],['現代語訳','正しい訳を選ぶ'],['似た字の区別','□に入る字を訳から選ぶ'],['返り点・送り仮名','返り点を置く／送り仮名を選ぶ']].map((r,i)=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${T[i].lv}</td></tr>`).join('')}
+  </tbody></table></div></section></div>`;
+}
+function vTest(){
+  const last=D.last;
+  return `<div class="two"><section class="panel"><h2>まとめテスト</h2><p class="lead">10字すべてから、8つの型をまぜて20問。終わると字ごとの結果が出ます。</p><button class="big" data-act="test">20問はじめる</button></section>
+  <section><h2>前回の結果</h2>${last?`<p>${esc(last.d)}　<b>${last.r} / ${last.n}</b>問正解</p>`:'<p class="lead">まだ受けていません。</p>'}</section></div>`;
+}
+function vRec(){
+  const rows=CH.map(k=>{const a=acc(k);const col=a.p===null?'var(--line)':a.p>=85?'var(--ok)':a.p>=60?'var(--kin)':'var(--shu)';return `<tr><td class="kj">${k}</td><td>${R[k][0]}</td><td><div class="meter"><i style="width:${a.p||0}%;background:${col}"></i></div></td><td class="n">${a.p===null?'―':a.p+'%'}</td><td class="n">${a.n}回</td></tr>`}).join('');
+  const trs=T.map(t=>{const a=accType(t.id);return `<tr><td>${t.n}</td><td>${t.lv}</td><td class="n">${a.p===null?'―':a.p+'%'}</td><td class="n">${a.n}回</td></tr>`}).join('');
+  const weak=CH.map(k=>({k,a:acc(k)})).filter(x=>x.a.n>=3).sort((a,b)=>a.a.p-b.a.p).slice(0,3).filter(x=>x.a.p<85);
+  return `<div class="two"><section><h2>字ごとの正答率</h2><div class="scroll"><table><tbody>${rows}</tbody></table></div></section>
+  <section class="stack"><div class="panel"><h2>苦手な字</h2>${weak.length?`<div class="chips">${weak.map(x=>`<button class="chip kj" data-drillch="${x.k}">${x.k}</button>`).join('')}</div><p class="note">タップするとその字のドリルが始まります。</p>`:'<p class="lead">3回以上解いた字のうち、85%未満の字がここに出ます。</p>'}
+  <div class="stats"><div class="stat"><b>${streak()}</b><span>連続日数</span></div><div class="stat"><b>${D.days.length}</b><span>学習した日</span></div><div class="stat"><b>${D.rv.length}</b><span>復習リスト</span></div></div></div>
+  <div><h2>型ごとの正答率</h2><div class="scroll"><table><tbody>${trs}</tbody></table></div></div>
+  <div><button class="btn" data-act="reset">${st.reset?'もう一度押すと記録を消します':'記録を消す'}</button><p class="note">記録はこの端末のブラウザだけに保存されます。名前などは保存しません。</p></div></section></div>`;
+}
+function vQuiz(){
+  const z=st.quiz;
+  if(z.n>=z.list.length){
+    const by={};z.res.forEach(r=>{const v=by[r.k]=by[r.k]||[0,0];v[1]++;if(r.ok)v[0]++});
+    return `<section class="panel"><h2>${z.mode==='test'?'まとめテスト':'おつかれさま'}　${z.right} / ${z.list.length}問正解</h2>
+    <div class="res">${Object.entries(by).map(([k,v])=>`<div class="tile ${v[0]===v[1]?'g3':v[0]/v[1]>=.6?'g2':'g1'}" data-learn="${k}"><span class="k">${k}</span><span class="p">${v[0]} / ${v[1]}</span></div>`).join('')}</div>
+    <div class="row" style="margin-top:14px"><button class="btn pri" data-go="home">ホームへ</button>${D.rv.length?`<button class="btn" data-act="review">復習リストを解く（${D.rv.length}問）</button>`:''}</div></section>`;
+  }
+  const q=z.list[z.n],s=S[q.si],done=z.ans!==null,ok=done&&String(z.ans)===String(q.a);
+  let so={};
+  if(!done){
+    if(q.type==='pos')so={tap:1};
+    if(q.type==='jun')so={tap:1,hideKt:false,no:(z.taps||[]).reduce((m,ix,n)=>{(m[ix]=m[ix]||[]).push(n+1);return m},{})};
+    if(q.type==='kubetsu')so={blank:q.i};
+    if(q.type==='ten'&&q.sub==='kaeri')so={tap:1,user:q.user};
+    if(q.type==='ten'&&q.sub==='okuri')so={qmark:q.i};
+  }else so={showNo:true,kd:true};
+  let body='';
+  if(q.opts){body=`<div class="opts${q.type==='kubetsu'?' k4':''}">${q.opts.map(o=>{let c='opt'+(q.type==='kubetsu'?' kj':'');if(done){if(o===q.a)c+=' right';else if(o===z.ans)c+=' wrong'}return `<button class="${c}" data-opt="${esc(o)}">${esc(o)}</button>`}).join('')}</div>`}
+  if(q.type==='jun'&&!done){const t=z.taps||[];body=`<div class="seq">${t.map(ix=>`<span>${esc(s.c[ix].k)}</span>`).join('')||'<small style="font:15px sans-serif;color:var(--sub)">ここに順番が並びます</small>'}</div><div class="row"><button class="btn" data-act="undo">1つ戻す</button><span class="note" style="margin:0">${t.length} / ${s.q.length}</span></div>`}
+  if(q.type==='ten'&&q.sub==='kaeri'&&!done){body=`<p class="note" style="margin-top:0">印を選んでから、字をタップして置きます。</p><div class="chips">${MARKS.map(m=>`<button class="chip" aria-pressed="${q.mark===m}" data-mark="${m}">${m==='×'?'消す':m}</button>`).join('')}</div><button class="btn pri" style="margin-top:12px" data-act="checkten">答え合わせ</button>`}
+  let fb='';
+  if(done){
+    const c=s.c[q.i];
+    let right='';
+    if(q.type==='pos')right=`正解は「${esc(s.c[q.a].k)}」のあと。`;
+    if(q.type==='jun')right='';
+    if(q.type==='ten'&&q.sub==='kaeri')right='本文の返り点で確かめよう。';
+    fb=`<div class="fb ${ok?'good':'bad'}"><b class="h">${ok?'正解':'もう一度確認しよう'}</b>${right?`<p>${right}</p>`:''}
+    <p>「${esc(c.k)}」は「${R[c.k][0]}」と読み、「${R[c.k][1]}」の意味。</p>
+    <p class="order">読む順番：${orderText(s)}</p><p>口語訳：${esc(s.tr)}</p>${imiHtml(s)}${s.note?`<p>${esc(s.note)}</p>`:''}
+    <button class="btn pri" style="margin-top:10px" data-act="next">${z.n+1<z.list.length?'次の問題':'結果を見る'}</button></div>`;
+  }
+  return `<div class="two"><section>${sheet(s,so)}</section>
+  <section><div class="qhead"><span><span class="tag">${TN[q.type].n}</span> ${TN[q.type].lv}</span><span>${z.n+1} / ${z.list.length}</span></div><div class="bar"><i style="width:${z.n/z.list.length*100}%"></i></div>
+  <p class="q">${esc(q.p)}${q.hint?`<small>${esc(q.hint)}</small>`:''}</p>${body}${fb}</section></div>`;
+}
+function render(){
+  const V={home:vHome,learn:vLearn,drill:vDrill,test:vTest,rec:vRec,quiz:vQuiz};
+  $('view').innerHTML=V[st.v]();
+  document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===(st.v==='quiz'?'':st.v)?'page':'false'));
+}
+function go(v){st.v=v;st.reset=false;stopAnim();render();window.scrollTo(0,0)}
+function stopAnim(){if(st.anim){clearInterval(st.anim.t);st.anim=null}}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,[data-learn]');if(!b)return;const d=b.dataset;const z=st.quiz;
+  if(d.go)return go(d.go);
+  if(d.learn){st.ch=d.learn;return go('learn')}
+  if(d.ch){st.ch=d.ch;stopAnim();return render()}
+  if(d.tog){const[si,f]=d.tog.split(':');const e2=st.ex[si]=st.ex[si]||{ok:true,kt:true,no:false,kd:false,imi:true,yk:true};e2[f]=!e2[f];stopAnim();return render()}
+  if(d.anim){const si=+d.anim;stopAnim();st.anim={si,step:0};st.anim.t=setInterval(()=>{if(!st.anim)return;if(st.anim.step>=S[si].q.length-1){clearInterval(st.anim.t);st.anim.t=null;return}st.anim.step++;render()},800);return render()}
+  if(d.dch){st.dch=d.dch;return render()}
+  if(d.dt){st.dt=d.dt;return render()}
+  if(d.drillch){st.dch=d.drillch;st.dt='any';const its=itemsFor(st.dch);return startQuiz('drill',Array.from({length:10},()=>makeQ(pick(T).id,pick(its))))}
+  if(d.act==='today')return startQuiz('today',weakPick(5));
+  if(d.act==='review'){const l=shuf(D.rv).slice(0,10).map(r=>makeQ(r.t,ITEMS.find(x=>x.si===r.si&&x.i===r.i)||pick(ITEMS)));return startQuiz('review',l)}
+  if(d.act==='drill'){const its=itemsFor(st.dch);return startQuiz('drill',Array.from({length:10},()=>makeQ(st.dt==='any'?pick(T).id:st.dt,pick(its))))}
+  if(d.act==='test'){const its=shuf(CH).flatMap(k=>{const a=ITEMS.filter(x=>x.k===k);return [pick(a),pick(a)]});const ts=shuf([...T,...T,...T].map(t=>t.id)).slice(0,20);return startQuiz('test',its.map((it,i)=>makeQ(ts[i],it)))}
+  if(d.act==='reset'){if(!st.reset){st.reset=true;return render()}D={st:{},rv:[],days:[]};save();st.reset=false;return render()}
+  if(!z)return;
+  const q=z.list[z.n];
+  if(d.act==='next'){if(z.n+1>=z.list.length&&z.mode==='test'){D.last={d:today(),r:z.right,n:z.list.length};save()}z.n++;z.ans=null;z.taps=[];render();window.scrollTo(0,0);return}
+  if(d.opt!==undefined)return answer(d.opt);
+  if(d.mark){q.mark=d.mark;return render()}
+  if(d.act==='undo'){(z.taps||[]).pop();return render()}
+  if(d.act==='checkten'){const v=S[q.si].c.map((c,ix)=>c.p?'':(q.user[ix]||'')).join(',');return answer(v)}
+  if(d.cell!==undefined&&z.ans===null){const ix=+d.cell;
+    if(q.type==='pos')return answer(ix);
+    if(q.type==='jun'){z.taps=z.taps||[];z.taps.push(ix);if(z.taps.length>=S[q.si].q.length)return answer(z.taps.join(','));return render()}
+    if(q.type==='ten'){if(q.mark==='×')delete q.user[ix];else q.user[ix]=q.mark;return render()}
+  }
+});
+render();
+}
+</script>
+
+</body>
+</html>
