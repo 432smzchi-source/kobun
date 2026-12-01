@@ -1437,5 +1437,6 @@ addEventListener("hashchange",()=>{rconf=false;render();scrollTo(0,0)});
 render();
 }
 </script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})</script>
 </body>
 </html>
