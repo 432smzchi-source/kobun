@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>仮定形トレーニング</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c8361b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="仮定形">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday (study tool for high school students, on a phone)
+   IDEA a kanbun textbook page: white sheet, sumi ink, the teacher's vermilion pen on the conditional words
+   PICTURE the vertical 白文 with 送り仮名・返り点, large; on home, the board of the 10 conditional forms coloured by progress
+   COLOUR white ground, sumi ink, vermilion (shu) for the conditional words, indigo (ai) for order and the student's marks, gold and green for progress
+   TYPE Noto Serif JP for the text and characters, Noto Sans JP for UI
+   LAYOUT laptop: sheet left, question right; phone: nav, sheet, question, one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#1b1a19,#ece8e1);--sub:light-dark(#5d5955,#a9a39b);--line:light-dark(#e3ded7,#34302c);--sheet:light-dark(#ffffff,#181716);--shu:light-dark(#c8361b,#ff7d60);--shu-soft:light-dark(#fbe6e0,#3a1d16);--ai:light-dark(#233f8c,#8fa8ff);--ai-soft:light-dark(#e6ebf7,#1c2440);--ai-ink:light-dark(#ffffff,#0e1530);--ok:light-dark(#1d7a46,#6fd39a);--ok-soft:light-dark(#e3f3e9,#163025);--kin:light-dark(#a86a00,#f2c45a);--kin-soft:light-dark(#fbf0d9,#33280f);--panel:light-dark(#f5f4f1,#1c1b1a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 'Noto Sans JP',system-ui,sans-serif;overflow-x:clip;margin:0}
+button{font:inherit;color:inherit}
+.band{padding-block:clamp(14px,2.4vw,28px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:0 auto}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px}
+h1{font:700 clamp(26px,4vw,36px)/1.1 'Noto Serif JP',serif;letter-spacing:-.01em;margin:0}
+h1 b{color:var(--shu)}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{border:1.5px solid var(--line);background:var(--sheet);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:500;cursor:pointer}
+nav button[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main.band{padding-top:4px}
+h2{font:700 22px/1.3 'Noto Serif JP',serif;margin:0 0 10px}
+h3{font-size:16px;margin:0 0 8px}
+.lead{color:var(--sub);margin:0 0 14px}
+.two{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.two{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}}
+.panel{background:var(--panel);border-radius:14px;padding:16px}
+.stack{display:grid;gap:14px}
+.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.tile{border:1.5px solid var(--line);border-radius:14px;background:var(--sheet);padding:12px 6px 10px;display:grid;justify-items:center;gap:2px;cursor:pointer;min-height:116px}
+.tile .k{font:700 clamp(40px,7vw,60px)/1 'Noto Serif JP',serif;color:var(--shu)}
+.tile .y{font-size:13px;color:var(--sub);white-space:nowrap}
+.tile .p{font-size:13px;font-weight:700}
+.tile.g3{background:var(--ok-soft);border-color:var(--ok)}.tile.g3 .p{color:var(--ok)}
+.tile.g2{background:var(--kin-soft);border-color:var(--kin)}.tile.g2 .p{color:var(--kin)}
+.tile.g1{background:var(--shu-soft);border-color:var(--shu)}.tile.g1 .p{color:var(--shu)}
+.keys{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--sub);margin-top:10px}
+.keys span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.big{display:block;width:100%;border:0;border-radius:12px;background:var(--shu);color:#fff;font:700 19px/1.3 'Noto Sans JP',sans-serif;padding:16px;cursor:pointer;min-height:56px}
+.btn{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 16px;min-height:46px;font-weight:500;cursor:pointer}
+.btn.pri{background:var(--ai);border-color:var(--ai);color:var(--ai-ink)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.stat{background:var(--bg);border-radius:10px;padding:10px;text-align:center}
+.stat b{display:block;font:700 26px/1.1 'Noto Serif JP',serif;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--sub)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;min-height:44px;min-width:44px;padding:6px 12px;cursor:pointer;font-weight:500}
+.chip.kj{font:700 22px/1 'Noto Serif JP',serif;width:50px}
+.chip[aria-pressed=true]{border-color:var(--shu);background:var(--shu-soft);color:var(--shu)}
+.sheet{background:var(--sheet);border:1.5px solid var(--line);border-radius:14px;padding:18px 10px 14px;display:flex;flex-direction:row-reverse;justify-content:center;gap:clamp(10px,3vw,28px);min-height:300px}
+.kb{display:flex;flex-direction:row-reverse;font-family:'Noto Serif JP',serif}
+.col{display:flex;flex-direction:column;align-items:center;border-left:1px solid var(--line);border-right:1px solid var(--line);padding:.2em 0}
+.c{position:relative;width:2.6em;display:flex;justify-content:center;align-items:flex-start;padding:.08em 0 0;border:0;background:none;font:inherit;color:inherit}
+button.c{cursor:pointer;border-radius:6px}
+button.c:hover{background:var(--ai-soft)}
+.g{line-height:1;font-weight:500}
+.pu{position:absolute;left:calc(50% + .44em);top:1.02em;width:.3em;height:.3em;pointer-events:none}
+.pu svg{display:block;width:100%;height:100%;overflow:visible}
+.c.sai .g{color:var(--shu);font-weight:700}
+.c.x .g{color:var(--sub)}
+.c.lit{background:var(--kin-soft);border-radius:6px}
+.c.pick{background:var(--ai-soft);border-radius:6px}
+.blank{display:inline-grid;place-items:center;width:1em;height:1em;border:2px dashed var(--shu);border-radius:4px;font-size:.8em;color:var(--shu)}
+.ok,.ol{position:absolute;font-size:.4em;writing-mode:vertical-rl;line-height:1.05;white-space:nowrap;top:.85em;font-family:'Noto Sans JP',sans-serif;font-weight:500}
+.ok{left:calc(50% + 1.35em)}
+.ol{right:calc(50% + 1.35em);top:.5em;color:var(--shu)}
+.qm{color:var(--ai);font-weight:700}
+.kt{position:absolute;font-size:.36em;right:calc(50% + 1.45em);top:1.9em;line-height:1;font-family:'Noto Sans JP',sans-serif;font-weight:700;white-space:nowrap}
+.kt.u{color:var(--ai)}
+.kt.slot{width:1.4em;height:1.4em;border:1.5px dashed var(--sub);border-radius:3px;top:1.6em;display:grid;place-items:center}
+.no{position:absolute;font-size:.3em;right:calc(50% + 3.4em);top:.2em;display:flex;flex-direction:column;gap:.15em;font-family:'Noto Sans JP',sans-serif}
+.no i{font-style:normal;display:grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;background:var(--ai);color:var(--ai-ink);font-weight:700}
+.kd{writing-mode:vertical-rl;font:500 clamp(17px,3.6vw,20px)/1.9 'Noto Serif JP',serif;margin:0;padding:.2em .3em;border-right:2px solid var(--ai);max-height:380px}
+.src{font-size:13px;color:var(--sub);margin:8px 2px 0}
+.togs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tog{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;min-height:44px;padding:6px 12px;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:15px}
+.tog::before{content:"";width:14px;height:14px;border-radius:4px;border:2px solid var(--sub);flex:none}
+.tog[aria-pressed=true]{border-color:var(--ai)}
+.tog[aria-pressed=true]::before{background:var(--ai);border-color:var(--ai)}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:4px 0 12px}
+.bar i{display:block;height:100%;background:var(--ai)}
+.qhead{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--sub);flex-wrap:wrap}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--ai);background:var(--ai-soft);border-radius:6px;padding:1px 8px}
+.q{font:700 19px/1.55 'Noto Serif JP',serif;margin:8px 0 12px}
+.q small{display:block;font:400 15px/1.6 'Noto Sans JP',sans-serif;color:var(--sub);margin-top:4px}
+.opts{display:grid;gap:8px}
+.opt{min-height:48px;text-align:left;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-size:16px;line-height:1.45}
+.opt.kj{font:700 24px/1 'Noto Serif JP',serif;text-align:center}
+.opts.k4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.opt.right{border-color:var(--ok);color:var(--ok);font-weight:700;background:var(--ok-soft)}
+.opt.wrong{border-color:var(--shu);color:var(--shu);text-decoration:line-through}
+.seq{display:flex;flex-wrap:wrap;gap:6px;min-height:40px;align-items:center;margin:6px 0 10px;font:700 20px/1 'Noto Serif JP',serif}
+.seq span{background:var(--ai-soft);color:var(--ai);border-radius:8px;padding:6px 8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fb{border-radius:12px;padding:14px;margin-top:12px;background:var(--panel);border-left:5px solid var(--sub)}
+.fb.good{border-left-color:var(--ok)}
+.fb.bad{border-left-color:var(--shu)}
+.fb b.h{display:block;font-size:18px;margin-bottom:4px}
+.fb.good b.h{color:var(--ok)}.fb.bad b.h{color:var(--shu)}
+.fb p{margin:6px 0 0}
+.order b{color:var(--shu)}
+.card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:center}
+.card .k{font:700 clamp(72px,12vw,110px)/1 'Noto Serif JP',serif;color:var(--shu);grid-row:span 3}
+.card .r{font:700 24px/1.3 'Noto Serif JP',serif}
+.card .m{font-size:17px}
+.card .n{font-size:15px;color:var(--sub)}
+.ex{display:grid;gap:10px}
+.box{background:var(--panel);border-radius:12px;padding:12px 14px;margin-top:10px}
+.box h3{margin:0 0 4px}
+.box p{margin:0}
+.go{margin:6px 0 0;padding-left:1.2em}
+.go li{margin:2px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.kj{font:700 22px/1 'Noto Serif JP',serif;color:var(--shu)}
+.meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden;min-width:60px}
+.meter i{display:block;height:100%}
+.scroll{overflow-x:auto}
+.note{font-size:13px;color:var(--sub);margin:12px 0 0}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+@media(max-width:600px){.board{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.tile{min-height:92px;padding:8px 2px}.tile .y{font-size:11px;white-space:normal;text-align:center;line-height:1.2}.opts.k4{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:14px}}
+.tile .k.w2{font-size:clamp(24px,4.6vw,42px);letter-spacing:-.04em}
+.card .k.w2{font-size:clamp(52px,9vw,80px)}
+.chip.kj.w2{width:auto;padding:6px 10px}
+td.kj{white-space:nowrap}
+.opts.k4 .opt.kj{font-size:22px;padding:10px 4px}
+@media(max-width:600px){.tile .k.w2{font-size:clamp(18px,5.6vw,30px)}}
+</style>
+<style>html,body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+  <h1>仮定形<b>トレーニング</b></h1>
+  <nav id="nav">
+    <button data-go="home">ホーム</button><button data-go="learn">まなぶ</button><button data-go="drill">ドリル</button><button data-go="test">まとめテスト</button><button data-go="rec">記録</button>
+  </nav>
+</div></header>
+<main class="band"><div class="wrap" id="view"></div></main>
+
+<script>
+{
+const DATA={"S":[{"id":"nyo1","src":"李白「春夜宴桃李園序」","c":[{"k":"如","r":"シ"},{"k":"詩"},{"k":"不","r":"ンバ","kt":"レ"},{"k":"成","r":"ラ"},{"p":"、"},{"k":"罰","r":"ハ"},{"k":"依","r":"ラン","kt":"二"},{"k":"金"},{"k":"谷","r":"ノ"},{"k":"酒"},{"k":"数","kt":"一","r":"ニ"},{"p":"。"}],"kd":"如し詩成らずんば、罰は金谷の酒数に依らん。","q":[[0,0],[1,0],[3,0],[2,0],[5,0],[7,0],[8,0],[9,0],[10,0],[6,0]],"tr":"もし詩ができなければ、罰として金谷園の故事にならった数の酒を飲ませよう。","tn":["詩ができたので、罰として金谷園の故事にならった数の酒を飲ませよう。","たとえ詩ができても、罰として金谷園の故事にならった数の酒を飲ませよう。","詩ができなくても、罰として酒を飲ませることはしない。"],"kn":["如し詩成らば、罰は金谷の酒数に依らん。","如し詩成らずとも、罰は金谷の酒数に依らん。","詩成らざるが如く、罰は金谷の酒数に依らん。"],"go":["如＝もし","金谷の酒数＝晋の石崇が金谷園の宴で、詩ができない人に罰として酒を三杯飲ませた故事"],"note":"「如し…ば」で「もし…ならば」。ここでは「不」を「ずんば」と読んで仮定を受けています。"},{"id":"nyo2","src":"月性「将東遊題壁」","c":[{"k":"学"},{"k":"若","r":"シ"},{"k":"無","r":"クンバ","kt":"レ"},{"k":"成","r":"ル"},{"k":"不","kt":"二"},{"k":"復","r":"タ"},{"k":"還","r":"ラ","kt":"一"},{"p":"。"}],"kd":"学若し成る無くんば復た還らず。","q":[[0,0],[1,0],[3,0],[2,0],[5,0],[6,0],[4,0]],"tr":"学問がもし成し遂げられなければ、二度と故郷には帰らない。","tn":["学問が成し遂げられたので、二度と故郷には帰らない。","たとえ学問が成し遂げられても、故郷には帰らない。","学問を成し遂げなくても、また故郷に帰る。"],"kn":["学若し成る無くして復た還らず。","学若し成る有らば復た還らず。","学若し成る無くんば復た還る。"],"go":["学＝学問","成＝成し遂げる","不復＝二度と…しない"],"note":"「若し」は「如し」と同じで「もし」。「無くんば」も仮定なので、仮定が重なって強い決意を表しています。"},{"id":"kou1","src":"論語・述而","c":[{"k":"苟","r":"クモ"},{"k":"有","r":"ラバ","kt":"レ"},{"k":"過","r":"チ"},{"p":"、"},{"k":"人"},{"k":"必","r":"ズ"},{"k":"知","r":"ラン","kt":"レ"},{"k":"之","r":"ヲ"},{"p":"。"}],"kd":"苟くも過ち有らば、人必ず之を知らん。","q":[[0,0],[2,0],[1,0],[4,0],[5,0],[7,0],[6,0]],"tr":"もし過ちがあれば、人が必ずそれに気づく。","tn":["たとえ過ちがあっても、人は決して気づかない。","過ちがないので、人は何も気づかない。","過ちがあったので、人がそれを教えてくれた。"],"kn":["苟くも過ち有りて、人必ず之を知らん。","苟くも過ち有りとも、人必ず之を知らん。","苟くも過ち有れども、人必ず之を知らず。"],"go":["苟＝もし、かりにも","過＝あやまち"],"note":"「苟くも…ば」で「もし…ならば」。「苟」は「いやしくも」と読みます。"},{"id":"kou2","src":"史記・陳渉世家","c":[{"k":"苟","r":"クモ"},{"k":"富"},{"k":"貴","r":"トナルトモ"},{"p":"、"},{"k":"無","r":"カラン","kt":"二"},{"k":"相"},{"k":"忘","r":"ルルコト","kt":"一"},{"p":"。"}],"kd":"苟くも富貴となるとも、相忘るること無からん。","q":[[0,0],[1,0],[2,0],[5,0],[6,0],[4,0]],"tr":"かりに金持ちで身分が高くなったとしても、お互いのことを忘れないでいよう。","tn":["金持ちで身分が高くなったら、お互いのことは忘れよう。","金持ちで身分が高くなれないなら、お互いを忘れないでいよう。","金持ちで身分が高くなったので、お互いのことを忘れてしまった。"],"kn":["苟くも富貴とならば、相忘るること無からん。","苟くも富貴となれども、相忘るること無からん。","苟くも富貴となるとも、相忘るること有らん。"],"go":["富貴＝金持ちで身分が高いこと","相＝お互いに"],"note":"「苟」はふつう「苟くも…ば（もし…ならば）」ですが、この文は「とも」で受けて「かりに…としても」（逆接の仮定）になっています。"},{"id":"ju1","src":"史記・項羽本紀","c":[{"k":"縦","r":"ヒ"},{"k":"江"},{"k":"東","r":"ノ"},{"k":"父"},{"k":"兄"},{"k":"憐","r":"レミテ"},{"k":"而","x":1},{"k":"王","r":"トストモ","kt":"レ"},{"k":"我","r":"ヲ"},{"p":"、"},{"k":"我"},{"k":"何","r":"ノ"},{"k":"面"},{"k":"目","r":"アリテカ"},{"k":"見","r":"エン","kt":"レ"},{"k":"之","r":"ニ"},{"p":"。"}],"kd":"縦ひ江東の父兄憐れみて我を王とすとも、我何の面目ありてか之に見えん。","q":[[0,0],[1,0],[2,0],[3,0],[4,0],[5,0],[8,0],[7,0],[10,0],[11,0],[12,0],[13,0],[15,0],[14,0]],"tr":"たとえ江東の年長者たちが気の毒に思ってわたしを王にしてくれたとしても、わたしはどんな顔をして彼らに会えようか。","tn":["もし江東の年長者たちがわたしを王にしてくれるなら、喜んで彼らに会いに行こう。","江東の年長者たちがわたしを王にしてくれたので、わたしは堂々と彼らに会える。","たとえ江東の年長者たちがわたしを王にしなくても、わたしは彼らに会いに行こう。"],"kn":["縦ひ江東の父兄憐れみて我を王とせば、我何の面目ありてか之に見えん。","縦ひ江東の父兄憐れみて我を王とすれども、我何の面目ありてか之に見えん。","縦ひ江東の父兄我を憐れみて王とすとも、我何の面目ありてか之に見えん。"],"go":["縦＝たとえ","江東＝長江の下流の地方（項羽が兵を挙げた土地）","父兄＝土地の年長者たち","見＝お目にかかる"],"note":"「縦ひ…とも」で「たとえ…としても」。後半の「何の面目ありてか…ん」は反語です。"},{"id":"ju2","src":"張謂「題長安主人壁」","c":[{"k":"縦"},{"k":"令","r":"ヒ"},{"k":"然"},{"k":"諾","r":"シテ"},{"k":"暫","r":"ク"},{"k":"相"},{"k":"許","r":"ストモ"},{"p":"、"},{"k":"終","r":"ニ"},{"k":"是","r":"レ"},{"k":"悠"},{"k":"悠","r":"タル"},{"k":"行"},{"k":"路","r":"ノ"},{"k":"心"}],"kd":"縦令ひ然諾して暫く相許すとも、終に是れ悠悠たる行路の心","q":[[0,0],[1,0],[2,0],[3,0],[4,0],[5,0],[6,0],[8,0],[9,0],[10,0],[11,0],[12,0],[13,0],[14,0]],"tr":"たとえ快く引き受けてしばらく心を許し合ったとしても、結局は道で行き違う他人と同じ心なのだ。","tn":["もし快く引き受けてくれるなら、いつまでも心を許し合える友になれる。","快く引き受けたので、しばらく心を許し合い、本当の友になった。","快く引き受けなければ、道で行き違う他人と同じ扱いになる。"],"kn":["縦令ひ然諾して暫く相許さば、終に是れ悠悠たる行路の心","縦令ひ然諾して暫く相許せども、終に是れ悠悠たる行路の心","縦令ひ然諾せずして暫く相許すとも、終に是れ悠悠たる行路の心"],"go":["縦令＝たとえ（「縦」と同じ）","然諾＝快く引き受けること","行路の心＝道で行き違う他人のような冷たい心"],"note":"「縦令」は2字で「たとひ」と読みます。下を「…とも」で受けて逆接の仮定。原文は詩の2句で、ここでは「、」で区切って示しています。"},{"id":"ju3","src":"論語・子罕","c":[{"k":"予"},{"k":"縦","r":"ヒ"},{"k":"不","r":"トモ","kt":"レ"},{"k":"得","kt":"二"},{"k":"大"},{"k":"葬","r":"ヲ","kt":"一"},{"p":"、"},{"k":"予"},{"k":"死","r":"セン","kt":"二"},{"x":1,"k":"於"},{"k":"道"},{"k":"路","r":"ニ","kt":"一"},{"k":"乎"},{"p":"。"}],"kd":"予縦ひ大葬を得ずとも、予道路に死せんや。","q":[[0,0],[1,0],[4,0],[5,0],[3,0],[2,0],[7,0],[10,0],[11,0],[8,0],[12,0]],"tr":"わたしはたとえ立派な葬式をしてもらえなくても、道ばたで死ぬようなことがあろうか（いや、ない）。","tn":["わたしは立派な葬式をしてもらえないので、道ばたで死ぬだろう。","わたしがもし立派な葬式をしてもらえるなら、道ばたで死んでもよい。","わたしはたとえ立派な葬式をしてもらっても、道ばたで死ぬだろう。"],"kn":["予縦ひ大葬を得ば、予道路に死せんや。","予縦ひ大葬を得れども、予道路に死せんや。","予縦ひ大葬を得ずして、予道路に死せんや。"],"go":["予＝わたし","大葬＝盛大な葬式","道路に死す＝道ばたで死ぬ（「於」は置き字）"],"note":"「縦ひ…とも」で「たとえ…としても」。後半の「…んや」は反語です。"},{"id":"sui1","src":"孟子・公孫丑上","c":[{"k":"自","r":"ラ"},{"k":"反","r":"ミテ"},{"k":"而","x":1},{"k":"縮","r":"なほクンバ"},{"p":"、"},{"k":"雖","kt":"二","r":"モ"},{"k":"千"},{"k":"万"},{"k":"人","kt":"一","r":"ト"},{"p":"、"},{"k":"吾"},{"k":"往","r":"カン"},{"k":"矣","x":1},{"p":"。"}],"kd":"自ら反みて縮くんば、千万人と雖も、吾往かん。","q":[[0,0],[1,0],[3,0],[6,0],[7,0],[8,0],[5,0],[10,0],[11,0]],"tr":"自分を振り返って正しいならば、たとえ相手が千万人いても、わたしは進んで行こう。","tn":["自分を振り返って正しくないので、相手が千万人いても、わたしは進んで行く。","自分を振り返って正しいので、相手が千万人いるなら、わたしは引き返そう。","自分を振り返って正しいならば、相手が千万人いれば、わたしは進まない。"],"kn":["自ら反みて縮からずんば、千万人と雖も、吾往かん。","自ら反みて縮くんば、千万人を雖も、吾往かん。","自ら反みて縮くんば、千万人と雖も、吾往かず。"],"go":["反＝振り返る","縮＝正しい、筋が通っている","往＝行く、進む"],"note":"「雖も」は「…といへども」と読み、ここは「たとえ…としても」（逆接の仮定）。前半の「縮くんば」も仮定です。"},{"id":"sui2","src":"史記・項羽本紀","c":[{"k":"江"},{"k":"東"},{"k":"雖","kt":"レ","r":"モ"},{"k":"小","r":"ナリト"},{"p":"、"},{"k":"地","r":"ハ"},{"k":"方"},{"k":"千"},{"k":"里"},{"p":"、"},{"k":"衆","r":"ハ"},{"k":"数"},{"k":"十"},{"k":"万"},{"k":"人","r":"アリ"},{"p":"。"}],"kd":"江東小なりと雖も、地は方千里、衆は数十万人あり。","q":[[0,0],[1,0],[3,0],[2,0],[5,0],[6,0],[7,0],[8,0],[10,0],[11,0],[12,0],[13,0],[14,0]],"tr":"江東は小さいけれども、土地は千里四方あり、人々は数十万人いる。","tn":["もし江東が小さければ、土地も人も足りない。","たとえ江東が小さくなっても、土地は千里四方になる。","江東は小さいので、土地は千里四方しかなく、人々も数十万人しかいない。"],"kn":["江東小なれば、地は方千里、衆は数十万人あり。","江東小ならずと雖も、地は方千里、衆は数十万人あり。","江東小なるを雖も、地は方千里、衆は数十万人あり。"],"go":["江東＝長江の下流の地方","方千里＝千里四方","衆＝人々"],"note":"江東が小さいのは事実なので、ここの「雖も」は「…ではあるが」（逆接の確定）。同じ「雖」でも、仮定か確定かは文脈で決まります。"},{"id":"sui3","src":"","c":[{"k":"雖","r":"モ","kt":"レ"},{"k":"死","r":"スト"},{"k":"不","kt":"レ"},{"k":"恨","r":"ミ"},{"p":"。"}],"kd":"死すと雖も恨みず。","q":[[1,0],[0,0],[3,0],[2,0]],"tr":"たとえ死んだとしても、恨まない。","tn":["死んだので、恨んでいる。","もし死ぬならば、恨むだろう。","死ななくても、恨まない。"],"kn":["死すれば恨みず。","死すと雖も恨む。","死せずと雖も恨みず。"],"go":["恨＝うらむ"],"note":"「雖」は下から返って「…と雖も」と読みます。上の語に「ト」がつくのが目じるし。"},{"id":"sui4","src":"荀子・修身","c":[{"k":"事","r":"ハ"},{"k":"雖","r":"モ","kt":"レ"},{"k":"小","r":"ナリト"},{"p":"、"},{"k":"不","r":"ンバ","kt":"レ"},{"k":"為","r":"サ"},{"k":"不","kt":"レ"},{"k":"成","r":"ラ"},{"p":"。"}],"kd":"事は小なりと雖も、為さずんば成らず。","q":[[0,0],[2,0],[1,0],[5,0],[4,0],[7,0],[6,0]],"tr":"物事はたとえ小さくても、実際に行わなければ成し遂げられない。","tn":["物事は小さいので、行わなくても成し遂げられる。","物事がもし小さければ、行えば成し遂げられる。","物事は小さくても、行えば成し遂げられない。"],"kn":["事は小なれば、為さずんば成らず。","事は小なりと雖も、為せば成らず。","事は小ならずと雖も、為さずんば成らず。"],"go":["為＝行う","成＝成し遂げる"],"note":"前半は「雖も」（たとえ…ても）、後半は「不」を「ずんば」と読んで「もし…しないならば」。2つの仮定が入っています。"},{"id":"soku1","src":"管子・牧民","c":[{"k":"衣"},{"k":"食"},{"k":"足","r":"レバ"},{"k":"則","r":"チ"},{"k":"知","kt":"二","r":"ル"},{"k":"栄"},{"k":"辱","kt":"一","r":"ヲ"},{"p":"。"}],"kd":"衣食足れば則ち栄辱を知る。","q":[[0,0],[1,0],[2,0],[3,0],[5,0],[6,0],[4,0]],"tr":"衣服と食べ物が足りると、人は名誉と恥をわきまえるようになる。","tn":["衣服と食べ物が足りなくても、人は名誉と恥をわきまえる。","衣服と食べ物が足りないので、人は名誉と恥を知らない。","名誉と恥を知れば、衣服と食べ物は足りるようになる。"],"kn":["衣食足らずんば則ち栄辱を知る。","衣食足るも則ち栄辱を知る。","栄辱を知れば則ち衣食足る。"],"go":["衣食＝衣服と食べ物","栄辱＝名誉と恥","則＝そのときは、そうすると"],"note":"「Aば則ちB」で「AならばB」「AするとB」。「則」は「すなはち」と読み、上の「ば」が目じるしです。"},{"id":"soku2","src":"論語・為政","c":[{"k":"学","r":"ビテ"},{"x":1,"k":"而"},{"k":"不","r":"レバ","kt":"レ"},{"k":"思","r":"ハ"},{"k":"則","r":"チ"},{"k":"罔","r":"シ"},{"p":"。"}],"kd":"学びて思はざれば則ち罔し。","q":[[0,0],[3,0],[2,0],[4,0],[5,0]],"tr":"学んでも自分で考えなければ、物事の道理ははっきりしない。","tn":["学んで考えたので、物事の道理がはっきりした。","学ばなくても考えれば、物事の道理ははっきりする。","学んで自分で考えると、物事の道理がわからなくなる。"],"kn":["学びて思へば則ち罔し。","学びて思はずとも則ち罔し。","学ばずして思へば則ち罔し。"],"go":["思＝自分で考える","罔＝道理がはっきりしない"],"note":"「Aざれば則ちB」で「AしなければB」。否定の仮定と「則」が組み合わさっています。「而」は置き字。"},{"id":"fu1","src":"史記・項羽本紀","c":[{"k":"不","r":"ンバ","kt":"レ"},{"k":"然","r":"ラ"},{"p":"、"},{"k":"籍"},{"k":"何","r":"ヲ"},{"k":"以","r":"テ"},{"k":"至","r":"ラン","kt":"レ"},{"k":"此","r":"ニ"},{"p":"。"}],"kd":"然らずんば、籍何を以て此に至らん。","q":[[1,0],[0,0],[3,0],[4,0],[5,0],[7,0],[6,0]],"tr":"そうでなければ、わたし（項籍）がどうしてこんな決心をするところまで来ただろうか。","tn":["そうであるならば、わたしはどうしてもここまで来ただろう。","たとえそうであっても、わたしは必ずここまで来ただろう。","そうではないので、わたしはここまで来るしかなかった。"],"kn":["然らば、籍何を以て此に至らん。","然れども、籍何を以て此に至らん。","然らずとも、籍何を以て此に至らん。"],"go":["然＝そのようである","籍＝項羽の名（自分のこと）","何以＝どうして（ここは反語）"],"note":"「不然」は「しからずんば」と読み、「そうでなければ」。「不者（しからずんば）」も同じ意味です。"},{"id":"fu2","src":"論語・述而","c":[{"k":"不","r":"レバ","kt":"レ"},{"k":"憤","r":"セ"},{"k":"不","kt":"レ"},{"k":"啓","r":"セ"},{"p":"。"},{"k":"不","r":"レバ","kt":"レ"},{"k":"悱","r":"セ"},{"k":"不","kt":"レ"},{"k":"発","r":"セ"},{"p":"。"}],"kd":"憤せざれば啓せず。悱せざれば発せず。","q":[[1,0],[0,0],[3,0],[2,0],[6,0],[5,0],[8,0],[7,0]],"tr":"学ぼうとして気持ちが高まっていなければ、教え導かない。うまく言えずにもどかしがっていなければ、手助けしない。","tn":["気持ちが高まっていても、教え導かない。もどかしがっていても、手助けしない。","気持ちが高まっていないので、教え導いた。もどかしがっていないので、手助けした。","気持ちが高まっていれば、教え導かない。もどかしがっていれば、手助けしない。"],"kn":["憤せずして啓せず。悱せずして発せず。","憤すれば啓せず。悱すれば発せず。","啓せざれば憤せず。発せざれば悱せず。"],"go":["憤＝わかろうとして気持ちが高まる","啓＝教え導く","悱＝言いたくてもうまく言えない","発＝言葉を引き出してやる"],"note":"「不A不B」で「AせざればBせず（AしなければBしない）」。前の「不」が仮定になります。"},{"id":"fu3","src":"論語・尭曰","c":[{"k":"不","r":"レバ","kt":"レ"},{"k":"知","kt":"レ","r":"ラ"},{"k":"言","r":"ヲ"},{"p":"、"},{"k":"無","kt":"二","r":"キ"},{"k":"以","r":"テ"},{"k":"知","kt":"一レ","r":"ル"},{"k":"人","r":"ヲ"},{"k":"也"},{"p":"。"}],"kd":"言を知らざれば、以て人を知る無きなり。","q":[[2,0],[1,0],[0,0],[5,0],[7,0],[6,0],[4,0],[8,0]],"tr":"言葉を理解できなければ、人を理解することはできない。","tn":["言葉を理解できたので、人を理解することができた。","言葉を理解できなくても、人を理解することはできる。","人を理解しなければ、言葉を理解することはできない。"],"kn":["言を知らずして、以て人を知る無きなり。","言を知れば、以て人を知る無きなり。","人を知らざれば、以て言を知る無きなり。"],"go":["言＝人の言葉","以て…無し＝…する手だてがない、…できない"],"note":"「知らざれば」で「知らなければ」。後半の「以て人を知る無きなり」は「人を知ることはできない」。"},{"id":"fu4","src":"史記・項羽本紀","c":[{"k":"今"},{"k":"不","r":"ンバ","kt":"二"},{"k":"急","r":"ギ"},{"k":"下","r":"ラ","kt":"一"},{"p":"、"},{"k":"吾"},{"k":"烹","r":"ン","kt":"二"},{"k":"太"},{"k":"公","r":"ヲ","kt":"一"},{"p":"。"}],"kd":"今急ぎ下らずんば、吾太公を烹ん。","q":[[0,0],[2,0],[3,0],[1,0],[5,0],[7,0],[8,0],[6,0]],"tr":"今すぐ降伏しなければ、わたしは太公（おまえの父）を釜ゆでにするぞ。","tn":["今すぐ降伏したので、わたしは太公を釜ゆでにしない。","今すぐ降伏しても、わたしは太公を釜ゆでにする。","今すぐ降伏するならば、わたしは太公を釜ゆでにする。"],"kn":["今急ぎ下らずして、吾太公を烹ん。","今急ぎ下れば、吾太公を烹ん。","今急ぎ下らずとも、吾太公を烹ん。"],"go":["下＝降伏する（「くだル」と読む）","太公＝劉邦の父","烹＝釜ゆでにする"],"note":"「不」を「ずんば」と読んで「もし…しないならば」。「下らざれば」と読むこともあります。"},{"id":"fu5","src":"礼記・学記","c":[{"k":"玉"},{"k":"不","r":"レバ","kt":"レ"},{"k":"琢","r":"カ"},{"k":"不","kt":"レ"},{"k":"成","r":"サ","kt":"レ"},{"k":"器","r":"ヲ"},{"p":"。"}],"kd":"玉琢かざれば器を成さず。","q":[[0,0],[2,0],[1,0],[5,0],[4,0],[3,0]],"tr":"宝石の原石も磨かなければ、立派な器にはならない。","tn":["宝石は磨いたので、立派な器になった。","宝石は磨いても、器にはならない。","宝石を磨かなくても、立派な器になる。"],"kn":["玉琢かずして器を成さず。","玉琢けば器を成さず。","玉琢かざれば器を成す。"],"go":["玉＝宝石の原石","琢＝みがく","器＝器物、役に立つもの"],"note":"人も学ばなければ立派にならない、というたとえ。前の「不」が仮定（ざれば）です。"},{"id":"mu1","src":"論語・顔淵","c":[{"k":"民"},{"k":"無","r":"クンバ","kt":"レ"},{"k":"信"},{"k":"不","kt":"レ"},{"k":"立","r":"タ"},{"p":"。"}],"kd":"民信無くんば立たず。","q":[[0,0],[2,0],[1,0],[4,0],[3,0]],"tr":"人々に信頼されなければ、国の政治は成り立たない。","tn":["人々に信頼されていても、政治は成り立たない。","人々に信頼されていないので、政治はうまくいっていた。","人々に信頼されていなくても、政治は成り立つ。"],"kn":["民信無くして立たず。","民信有らば立たず。","民信無くとも立つ。"],"go":["民＝人々","信＝信頼","立＝成り立つ"],"note":"「無くんば」は「無ければ」とも読み、「もし…がないならば」。"},{"id":"mu2","src":"論語・衛霊公","c":[{"k":"人"},{"k":"無","r":"ケレバ","kt":"二"},{"k":"遠","r":"キ"},{"k":"慮","r":"リ","kt":"一"},{"p":"、"},{"k":"必","r":"ズ"},{"k":"有","r":"リ","kt":"二"},{"k":"近","r":"キ"},{"k":"憂","r":"ヒ","kt":"一"},{"p":"。"}],"kd":"人遠き慮り無ければ、必ず近き憂ひ有り。","q":[[0,0],[2,0],[3,0],[1,0],[5,0],[7,0],[8,0],[6,0]],"tr":"人は先々まで考えておかないと、きっと身近なところで心配ごとが起こる。","tn":["人は先々まで考えているので、身近な心配ごとがない。","人は先々まで考えていても、必ず身近な心配ごとがある。","人は身近な心配ごとがなければ、先々まで考えない。"],"kn":["人遠き慮り無くして、必ず近き憂ひ有り。","人遠き慮り有れば、必ず近き憂ひ有り。","人遠き慮り無しと雖も、必ず近き憂ひ有り。"],"go":["遠慮＝遠い先までの考え","近憂＝身近な心配ごと"],"note":"「無ければ」は「無くんば」とも読み、「もし…がないならば」。"},{"id":"hi1","src":"孟子・公孫丑上","c":[{"k":"非","r":"ズンバ","kt":"二"},{"k":"其","r":"ノ"},{"k":"君","kt":"一","r":"ニ"},{"k":"不","kt":"レ"},{"k":"事","r":"ヘ"},{"p":"、"},{"k":"非","r":"ズンバ","kt":"二"},{"k":"其","r":"ノ"},{"k":"民","kt":"一","r":"ニ"},{"k":"不","kt":"レ"},{"k":"使","r":"ハ"},{"p":"。"}],"kd":"其の君に非ずんば事へず、其の民に非ずんば使はず。","q":[[1,0],[2,0],[0,0],[4,0],[3,0],[7,0],[8,0],[6,0],[10,0],[9,0]],"tr":"自分が仕えるべき君主でなければ仕えず、自分が治めるべき人民でなければ使わない。","tn":["その君主であっても仕えず、その人民であっても使わない。","その君主ではないので仕えた。その人民ではないので使った。","その君主でなくても仕え、その人民でなくても使う。"],"kn":["其の君に非ずして事へず、其の民に非ずして使はず。","其の君に非ざるも事へず、其の民に非ざるも使はず。","其の君に事へずんば非ず、其の民を使はずんば非ず。"],"go":["其の君＝自分が仕えるのにふさわしい君主","事＝仕える","使＝人を使う"],"note":"「非ずんば」は「非ざれば」とも読み、「もし…でないならば」。"},{"id":"shi1","src":"白居易「長恨歌」","c":[{"k":"教","r":"メバ","kt":"三"},{"k":"心","r":"ヲシテ"},{"k":"似","kt":"二"},{"k":"金","r":"きん"},{"k":"鈿","r":"でんノ"},{"k":"堅","r":"キニ","kt":"一"},{"p":"、"},{"k":"天"},{"k":"上"},{"k":"人"},{"k":"間"},{"k":"会","r":"かならズ"},{"k":"相"},{"k":"見","r":"ン"},{"p":"。"}],"kd":"心をして金鈿の堅きに似しめば、天上人間会ず相見ん。","q":[[1,0],[3,0],[4,0],[5,0],[2,0],[0,0],[7,0],[8,0],[9,0],[10,0],[11,0],[12,0],[13,0]],"tr":"もし二人の心を金のかんざしのように堅くしておけば、天上でも人の世でも、きっとまた会えるだろう。","tn":["二人の心が金のかんざしのように堅いので、天上ではもう会えない。","たとえ心を金のかんざしのように堅くしても、二度と会えないだろう。","二人の心を金のかんざしのように堅くさせなければ、きっとまた会えるだろう。"],"kn":["心をして金鈿の堅きに似しむれども、天上人間会ず相見ん。","心を金鈿の堅きに似せば、天上人間会ず相見ん。","心をして金鈿の堅きに似ずんば、天上人間会ず相見ん。"],"go":["教＝「使」と同じ。「AをしてBしむ」で使役","金鈿＝金のかんざし（形見の品）","人間＝人の世","会＝きっと、必ず"],"note":"「教（使）AをしてBしめば」で「もしAにBさせたならば」。使役の形が仮定になっています。"},{"id":"shi2","src":"史記・蘇秦列伝","c":[{"k":"使","r":"メバ","kt":"三"},{"k":"我","r":"ヲシテ"},{"k":"有","r":"ラ","kt":"二"},{"k":"洛"},{"k":"陽"},{"k":"負"},{"k":"郭","r":"ノ"},{"k":"田"},{"k":"二"},{"k":"頃","kt":"一"},{"p":"、"},{"k":"吾"},{"k":"豈","r":"ニ"},{"k":"能","r":"ク"},{"k":"佩","r":"ビン","kt":"二"},{"k":"六"},{"k":"国","r":"ノ"},{"k":"相"},{"k":"印","r":"ヲ","kt":"一"},{"k":"乎"},{"p":"。"}],"kd":"我をして洛陽負郭の田二頃有らしめば、吾豈に能く六国の相印を佩びんや。","q":[[1,0],[3,0],[4,0],[5,0],[6,0],[7,0],[8,0],[9,0],[2,0],[0,0],[11,0],[12,0],[13,0],[15,0],[16,0],[17,0],[18,0],[14,0],[19,0]],"tr":"もしわたしに洛陽の町近くの田畑が二頃あったなら、わたしは六国の宰相の印を身につけることなどできただろうか（いや、できなかった）。","tn":["わたしに洛陽の田畑が二頃あったので、六国の宰相の印を身につけた。","たとえ田畑が二頃あっても、六国の宰相の印は身につけられる。","もしわたしに田畑がなかったら、六国の宰相の印は身につけられなかった。"],"kn":["我をして洛陽負郭の田二頃有らしむれども、吾豈に能く六国の相印を佩びんや。","我に洛陽負郭の田二頃有らば、吾豈に能く六国の相印を佩びんや。","我をして洛陽負郭の田二頃有らしめずんば、吾豈に能く六国の相印を佩びんや。"],"go":["負郭＝城壁の近く（よく実る土地）","頃＝田畑の広さの単位","六国の相印＝六つの国の宰相の印","豈に…んや＝どうして…だろうか（反語）"],"note":"「使AをしてBしめば」で「もしAにBさせたならば」。貧しかったからこそ努力して出世できた、という蘇秦の言葉です。"},{"id":"bun1","src":"戦国策・楚策","c":[{"k":"今"},{"k":"子"},{"k":"食","r":"ラハバ","kt":"レ"},{"k":"我","r":"ヲ"},{"p":"、"},{"k":"是","r":"レ"},{"k":"逆","r":"ラフ","kt":"二"},{"k":"天"},{"k":"帝","r":"ノ"},{"k":"命","kt":"一","r":"ニ"},{"k":"也"},{"p":"。"}],"kd":"今子我を食らはば、是れ天帝の命に逆らふなり。","q":[[0,0],[1,0],[3,0],[2,0],[5,0],[7,0],[8,0],[9,0],[6,0],[10,0]],"tr":"今もしあなたがわたしを食べるならば、それは天帝の命令にそむくことになる。","tn":["今あなたがわたしを食べたので、天帝の命令にそむいてしまった。","たとえあなたがわたしを食べなくても、天帝の命令にそむくことになる。","今あなたがわたしを食べないならば、天帝の命令にそむくことになる。"],"kn":["今子我を食らひて、是れ天帝の命に逆らふなり。","今子我を食らふとも、是れ天帝の命に逆らふなり。","今子我を食らはずんば、是れ天帝の命に逆らふなり。"],"go":["子＝あなた","天帝＝天の神"],"note":"仮定の字がなくても、「未然形＋ば」で読むと仮定になります（文脈から仮定に読む）。"},{"id":"bun2","src":"論語・里仁","c":[{"k":"朝","r":"ニ"},{"k":"聞","r":"カバ","kt":"レ"},{"k":"道","r":"ヲ"},{"p":"、"},{"k":"夕","r":"ニ"},{"k":"死","r":"ストモ"},{"k":"可","r":"ナリ"},{"k":"矣","x":1},{"p":"。"}],"kd":"朝に道を聞かば、夕に死すとも可なり。","q":[[0,0],[2,0],[1,0],[4,0],[5,0],[6,0]],"tr":"朝に人として歩むべき道を聞くことができたなら、その晩に死んでもかまわない。","tn":["朝に道を聞いたので、その晩に死んでしまった。","たとえ朝に道を聞いても、その晩に死ぬのはいやだ。","朝に道を聞かなければ、その晩に死んでもかまわない。"],"kn":["朝に道を聞けども、夕に死すとも可なり。","朝に道を聞かずんば、夕に死すとも可なり。","朝に道を聞きて、夕に死すとも可なり。"],"go":["道＝人として行うべき道","夕＝その日の晩","可＝よい、かまわない"],"note":"「聞かば」は「未然形＋ば」で仮定。「死すとも」の「とも」は「たとえ…ても」（逆接の仮定）です。"},{"id":"bun3","src":"書経・説命","c":[{"k":"有","r":"レバ","kt":"レ"},{"k":"備","r":"ヘ"},{"p":"、"},{"k":"無","r":"シ","kt":"レ"},{"k":"患","r":"ヒ"},{"p":"。"}],"kd":"備へ有れば、患ひ無し。","q":[[1,0],[0,0],[4,0],[3,0]],"tr":"前もって備えがあれば、心配はない。","tn":["備えがあっても、心配はなくならない。","備えがないので、心配ばかりだ。","心配がなければ、備えはいらない。"],"kn":["備へ有らずんば、患ひ無し。","備へ有れども、患ひ無し。","患ひ無ければ、備へ有り。"],"go":["備＝そなえ、準備","患＝心配、わざわい"],"note":"仮定の字はありませんが、文脈から「…あれば（…ならば）」と仮定に訳します。"}],"ITEMS":[{"id":"nyo1","si":0,"ks":[0],"t":"如","pat":"如","rd":"もし…ば","mn":"もし…ならば","kd":"順接の仮定","kb":1,"ny":0,"okx":0,"oka":["ク","ヒ","モ"],"okh":""},{"id":"nyo2","si":1,"ks":[1],"t":"如","pat":"若","rd":"もし…ば","mn":"もし…ならば","kd":"順接の仮定","kb":1,"ny":0,"okx":1,"oka":["ク","ヒ","モ"],"okh":""},{"id":"kou1","si":2,"ks":[0],"t":"苟","pat":"苟","rd":"いやしくも…ば","mn":"もし…ならば","kd":"順接の仮定","kb":1,"ny":0,"okx":0,"oka":["シ","ヒ","モ"],"okh":""},{"id":"kou2","si":3,"ks":[0],"t":"苟","pat":"苟…とも","rd":"いやしくも…とも","mn":"かりに…としても","kd":"逆接の仮定","kb":0,"ny":0,"okx":0,"oka":["シ","ヒ","モ"],"okh":""},{"id":"ju1","si":4,"ks":[0],"t":"縦","pat":"縦","rd":"たとひ…とも","mn":"たとえ…としても","kd":"逆接の仮定","kb":1,"ny":0,"okx":0,"oka":["シ","クモ","モ"],"okh":""},{"id":"ju2","si":5,"ks":[0,1],"t":"縦","pat":"縦令","rd":"たとひ…とも","mn":"たとえ…としても","kd":"逆接の仮定","kb":0,"ny":0,"okx":1,"oka":["シ","クモ","モ"],"okh":""},{"id":"ju3","si":6,"ks":[1],"t":"縦","pat":"縦","rd":"たとひ…とも","mn":"たとえ…としても","kd":"逆接の仮定","kb":1,"ny":0,"okx":1,"oka":["シ","クモ","モ"],"okh":""},{"id":"sui1","si":7,"ks":[5],"t":"雖","pat":"雖","rd":"…といへども","mn":"たとえ…としても","kd":"逆接の仮定","kb":1,"ny":0,"okx":5,"oka":["シ","ヒ","チ"],"okh":""},{"id":"sui2","si":8,"ks":[2],"t":"雖","pat":"雖（確定）","rd":"…といへども","mn":"…ではあるが","kd":"逆接の確定","kb":1,"ny":0,"okx":2,"oka":["シ","ヒ","チ"],"okh":""},{"id":"sui3","si":9,"ks":[0],"t":"雖","pat":"雖","rd":"…といへども","mn":"たとえ…としても","kd":"逆接の仮定","kb":1,"ny":0,"okx":0,"oka":["シ","ヒ","チ"],"okh":""},{"id":"sui4","si":10,"ks":[1],"t":"雖","pat":"雖","rd":"…といへども","mn":"たとえ…としても","kd":"逆接の仮定","kb":1,"ny":0,"okx":1,"oka":["シ","ヒ","チ"],"okh":""},{"id":"sui4","si":10,"ks":[4],"t":"不","pat":"不","rd":"…ずんば（ざれば）","mn":"もし…しないならば","kd":"順接の仮定","kb":1,"ny":0,"okx":5,"oka":["シ","ス","セ"],"okh":"ヒント：「ず」の上は未然形。"},{"id":"soku1","si":11,"ks":[3],"t":"則","pat":"則","rd":"すなはち","mn":"…ならば（そのときは）","kd":"順接の仮定","kb":1,"ny":0,"okx":3,"oka":["シ","モ","ヒ"],"okh":""},{"id":"soku2","si":12,"ks":[4],"t":"則","pat":"則","rd":"すなはち","mn":"…ならば（そのときは）","kd":"順接の仮定","kb":1,"ny":0,"okx":3,"oka":["ヒ","フ","ヘ"],"okh":"ヒント：「ず」の上は未然形。"},{"id":"fu1","si":13,"ks":[0,1],"t":"不","pat":"不然","rd":"しからずんば","mn":"そうでなければ","kd":"順接の仮定","kb":0,"ny":0,"okx":1,"oka":["リ","ル","レ"],"okh":"ヒント：「ず」の上は未然形。"},{"id":"fu2","si":14,"ks":[0],"t":"不","pat":"不","rd":"…ずんば（ざれば）","mn":"もし…しないならば","kd":"順接の仮定","kb":1,"ny":0,"okx":1,"oka":["ス","スル","スレ"],"okh":"ヒント：「ず」の上は未然形。"},{"id":"fu3","si":15,"ks":[0],"t":"不","pat":"不","rd":"…ずんば（ざれば）","mn":"もし…しないならば","kd":"順接の仮定","kb":1,"ny":0,"okx":1,"oka":["リ","ル","レ"],"okh":"ヒント：「ず」の上は未然形。"},{"id":"fu4","si":16,"ks":[1],"t":"不","pat":"不","rd":"…ずんば（ざれば）","mn":"もし…しないならば","kd":"順接の仮定","kb":1,"ny":0,"okx":3,"oka":["リ","ル","レ"],"okh":"ヒント：「ず」の上は未然形。"},{"id":"fu5","si":17,"ks":[1],"t":"不","pat":"不","rd":"…ずんば（ざれば）","mn":"もし…しないならば","kd":"順接の仮定","kb":1,"ny":0,"okx":2,"oka":["キ","ク","ケ"],"okh":"ヒント：「ず」の上は未然形。"},{"id":"mu1","si":18,"ks":[1],"t":"無","pat":"無","rd":"…なくんば（なければ）","mn":"もし…がないならば","kd":"順接の仮定","kb":1,"ny":0,"okx":1,"oka":["カレ","キヲ","シテ"],"okh":"ヒント：仮定の形になる送り仮名を選ぼう。"},{"id":"mu2","si":19,"ks":[1],"t":"無","pat":"無","rd":"…なくんば（なければ）","mn":"もし…がないならば","kd":"順接の仮定","kb":1,"ny":0,"okx":1,"oka":["カレ","キヲ","シテ"],"okh":"ヒント：仮定の形になる送り仮名を選ぼう。"},{"id":"hi1","si":20,"ks":[0],"t":"非","pat":"非","rd":"…にあらずんば","mn":"もし…でないならば","kd":"順接の仮定","kb":1,"ny":0,"okx":0,"oka":["ザル","ザレ","ズシテ"],"okh":"ヒント：仮定の形になる送り仮名を選ぼう。"},{"id":"shi1","si":21,"ks":[0],"t":"使","pat":"教","rd":"…をして…しめば","mn":"もし…に…させたならば","kd":"順接の仮定","kb":1,"ny":0,"okx":0,"oka":["ム","ムル","メドモ"],"okh":"ヒント：仮定の「ば」の上は未然形。"},{"id":"shi2","si":22,"ks":[0],"t":"使","pat":"使","rd":"…をして…しめば","mn":"もし…に…させたならば","kd":"順接の仮定","kb":1,"ny":0,"okx":0,"oka":["ム","ムル","メドモ"],"okh":"ヒント：仮定の「ば」の上は未然形。"},{"id":"bun1","si":23,"ks":[2],"t":"文脈","pat":"文脈","rd":"未然形＋ば","mn":"もし…ならば","kd":"順接の仮定","kb":0,"ny":1,"okx":2,"oka":["ラヒバ","ラフバ","ラヘドモ"],"okh":"ヒント：仮定の「ば」の上は未然形。"},{"id":"bun2","si":24,"ks":[1],"t":"文脈","pat":"文脈","rd":"未然形＋ば","mn":"もし…ならば","kd":"順接の仮定","kb":0,"ny":1,"okx":1,"oka":["キバ","クバ","ケドモ"],"okh":"ヒント：仮定の「ば」の上は未然形。"},{"id":"bun3","si":25,"ks":[0],"t":"文脈","pat":"文脈","rd":"未然形＋ば","mn":"もし…ならば","kd":"順接の仮定","kb":0,"ny":1,"okx":0,"oka":["リバ","ルバ","レドモ"],"okh":"ヒント：「ば」の上の形を確かめよう。"}],"PAT":{"如":["もし…ば","もし…ならば","順接の仮定"],"若":["もし…ば","もし…ならば","順接の仮定"],"苟":["いやしくも…ば","もし…ならば","順接の仮定"],"苟…とも":["いやしくも…とも","かりに…としても","逆接の仮定"],"縦":["たとひ…とも","たとえ…としても","逆接の仮定"],"縦令":["たとひ…とも","たとえ…としても","逆接の仮定"],"雖":["…といへども","たとえ…としても","逆接の仮定"],"雖（確定）":["…といへども","…ではあるが","逆接の確定"],"則":["すなはち","…ならば（そのときは）","順接の仮定"],"不":["…ずんば（ざれば）","もし…しないならば","順接の仮定"],"不然":["しからずんば","そうでなければ","順接の仮定"],"無":["…なくんば（なければ）","もし…がないならば","順接の仮定"],"非":["…にあらずんば","もし…でないならば","順接の仮定"],"使":["…をして…しめば","もし…に…させたならば","順接の仮定"],"教":["…をして…しめば","もし…に…させたならば","順接の仮定"],"文脈":["未然形＋ば","もし…ならば","順接の仮定"]},"KINDS":["順接の仮定","逆接の仮定","逆接の確定"],"KIND_NOTE":{"順接の仮定":"もし…ならば","逆接の仮定":"たとえ…としても","逆接の確定":"…ではあるが（本当にそうである）"},"TILES":[["如","如","もし…ば","もし…ならば","「若」も同じく「もし」。「仮・向使」も「もし」と読みます。下を「…ば」で受けます。"],["苟","苟","いやしくも…ば","もし…ならば","「いやしくも」と読み、下を「…ば」で受けて順接の仮定。「…とも」で受けると「かりに…としても」。"],["縦","縦","たとひ…とも","たとえ…としても","逆接の仮定。「縦令・仮令」も「たとひ」と読みます。下を「…とも」で受けます。"],["雖","雖","…といへども","たとえ…としても","下から返って読み、上の語に「ト」がつきます。仮定（たとえ…ても）と確定（…ではあるが）の両方があります。"],["則","則","…ば則ち","…ならば（そのときは）","「Aば則ちB」の形。「則」の上の「ば」が仮定の目じるしです。"],["不","不","…ずんば（ざれば）","もし…しないならば","「不」を「ずんば・ざれば」と読むと仮定。「不A不B」は「AざればBず」。「不然（しからずんば）」＝そうでなければ。"],["無","無","…なくんば（なければ）","もし…がないならば","「無」を「なくんば・なければ」と読むと仮定になります。"],["非","非","…にあらずんば","もし…でないならば","「非」を「あらずんば・あらざれば」と読むと仮定になります。"],["使","使","AをしてBしめば","もしAにBさせたならば","使役の形を「しめば」で受けると仮定。「教・令・遣」も同じ使い方をします。"],["文脈","文脈","未然形＋ば","もし…ならば","仮定の字がなくても、「未然形＋ば」は仮定（…ならば）。「…とも」は逆接の仮定（たとえ…ても）。"]]};
+const {S,ITEMS,PAT,KINDS,KIND_NOTE,TILES}=DATA;
+const TL=Object.fromEntries(TILES.map(t=>[t[0],{k:t[1],rd:t[2],mn:t[3],n:t[4]}]));
+const CH=TILES.map(t=>t[0]);
+ITEMS.forEach((it,n)=>it.n=n);
+const READS=[...new Set(Object.entries(PAT).filter(([k])=>k!=='文脈').map(([,p])=>p[0]))];
+const MEANS=[...new Set(Object.values(PAT).map(p=>p[1]))];
+/* 意味が近くて、どちらも正解に見えてしまう組（選択肢にいっしょに出さない） */
+const MEQ=[['もし…ならば','…ならば（そのときは）','もし…に…させたならば'],['たとえ…としても','かりに…としても'],['もし…しないならば','もし…がないならば','もし…でないならば','そうでなければ']];
+const POOL={1:['如','若','苟','縦','雖','則','不','無','非','使','教']};
+const EQ=[['如','若','苟'],['縦','雖'],['使','教'],['不','無','非']];
+const MARKS=['レ','一','二','三','上','下','一レ','×'];
+const T=[{id:'yomi',n:'読み方',lv:'基礎'},{id:'imi',n:'意味',lv:'基礎'},{id:'shu',n:'仮定の種類',lv:'基礎'},{id:'jun',n:'読む順番',lv:'標準'},{id:'kd',n:'書き下し',lv:'標準'},{id:'yaku',n:'現代語訳',lv:'標準'},{id:'kubetsu',n:'似た形の区別',lv:'受験'},{id:'ten',n:'返り点・送り仮名',lv:'受験'}];
+const TN=Object.fromEntries(T.map(t=>[t.id,t]));
+const KEY='katei-train-v1';
+let D={st:{},rv:[],days:[]};
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.st)D=Object.assign(D,v)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+const st={v:'home',ch:'不',ex:{},dch:'mix',dt:'any',quiz:null,anim:null,reset:false};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const w2=k=>k.length>1?' w2':'';
+const grp=(G,x)=>G.find(g=>g.includes(x))||[x];
+function others(pool,a,G){const ng=grp(G,a);return shuf(pool.filter(x=>x!==a&&!ng.includes(x)))}
+function acc(k,t){const s=D.st[k]||{};let r=0,n=0;Object.entries(s).forEach(([tt,v])=>{if(!t||tt===t){r+=v[0];n+=v[1]}});return n?{r,n,p:Math.round(r/n*100)}:{r:0,n:0,p:null}}
+function accType(t){let r=0,n=0;CH.forEach(k=>{const v=(D.st[k]||{})[t];if(v){r+=v[0];n+=v[1]}});return n?{r,n,p:Math.round(r/n*100)}:{r:0,n:0,p:null}}
+function streak(){const s=new Set(D.days);let n=0;const d=new Date();if(!s.has(today()))d.setDate(d.getDate()-1);for(;;){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(!s.has(k))break;n++;d.setDate(d.getDate()-1)}return n}
+function nos(s){const no={};s.q.forEach(([ix],n)=>{(no[ix]=no[ix]||[]).push(n+1)});return no}
+/* 朱の字の見せ方：となり合う字はつなげ、離れている字は「…」でつなぐ */
+function lab(it){const s=S[it.si];return it.ks.map((k,j)=>(j&&k!==it.ks[j-1]+1?'…':'')+s.c[k].k).join('')}
+function chars(it){const s=S[it.si];return it.ks.map(k=>s.c[k].k).join('')}
+function orderText(s,ks){return s.q.map(([ix,sec])=>{const c=s.c[ix];const t=esc(c.k)+(c.s?(sec?'②':'①'):'');return (ks||[]).includes(ix)?`<b>${t}</b>`:t}).join(' → ')}
+function expl(it){return it.ny?`「${esc(lab(it))}」は「${esc(it.rd)}」の形で、「${esc(it.mn)}」の意味。${esc(it.kd)}です。`:`「${esc(lab(it))}」は「${esc(it.rd)}」と読み、「${esc(it.mn)}」の意味。${esc(it.kd)}です。`}
+function imiHtml(it){const s=S[it.si];return `<ul class="go"><li><b style="color:var(--shu)">${esc(lab(it))}</b>＝${esc(it.rd)}（${esc(it.mn)}）・${esc(it.kd)}</li>${(s.go||[]).map(g=>`<li>${esc(g)}</li>`).join('')}</ul>`}
+/* 縦書きの本文 */
+/* 句読点は前の字の右下に置く（フォントに左右されないよう図で描く） */
+const PUNC={'。':'<svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>','、':'<svg viewBox="0 0 10 10"><path d="M2.6 2.2 Q5.8 4 7.6 7.4 Q7.9 8.3 7 8.2 Q5.6 6.6 2.2 3.1 Q1.9 2.3 2.6 2.2Z" fill="currentColor"/></svg>'};
+function sheet(s,o={}){
+  const no=o.no||(o.showNo?nos(s):{});const hl=o.hl||[];const bl=o.blank||[];
+  let tot=0;
+  const cells=s.c.map((c,ix)=>{
+    if(c.p)return '';
+    const nx=s.c[ix+1];
+    const isB=bl.includes(ix);const hideK=o.hideOk||isB;
+    const qm=ix===o.qmark;
+    const r=hideK?'':qm?'？':(c.r||''),l=hideK?'':qm?(c.l?'？':''):(c.l||'');
+    /* 位置はすべて字の大きさ(1em)で計る。字は0.08〜1.08em。
+       読み仮名（ひらがな）は字の右横のまん中、送り仮名（カタカナ）は字の右下から、
+       左の送り仮名は字の左下から、返り点はその下（左の送り仮名がなければ字の左下） */
+    const K=.42,m=r.match(/^[ぁ-ゖー]+/),rb=m?m[0]:'',ok=r.slice(rb.length);
+    const rbTop=rb?Math.max(.08,.58-rb.length*K/2):0,rbEnd=rb?rbTop+rb.length*K:0;
+    const okTop=Math.max(.74,rbEnd),okEnd=ok?okTop+ok.length*K:0;
+    const olTop=.74,olEnd=l?olTop+l.length*K:0;
+    const hasKt=!!(o.user||(!o.hideKt&&c.kt));
+    const ktTop=l?olEnd+.04:.7,ktEnd=hasKt?ktTop+.42:0;
+    const puTop=Math.max(1.02,okEnd?okEnd+.02:0,rb&&!ok?rbEnd:0);
+    const pu=nx&&nx.p?`<span class="pu" style="top:${puTop.toFixed(2)}em" aria-label="${nx.p}">${PUNC[nx.p]||''}</span>`:'';
+    const h=Math.max(1.35,rbEnd+.1,okEnd+.1,olEnd+.1,ktEnd+.08,pu?puTop+.36:0);tot+=h;
+    const tag=o.tap&&!c.p?'button':'div';
+    const cls=['c',hl.includes(ix)&&!isB?'sai':'',c.x?'x':'',o.lit===ix?'lit':'',(o.picked||[]).includes(ix)?'pick':''].join(' ');
+    const at=(t,f)=>`style="top:${(t/f).toFixed(2)}em"`;
+    let kt='';
+    if(o.user){const u=o.user[ix];kt=u?`<span class="kt u" ${at(ktTop,.36)}>${esc(u)}</span>`:`<span class="kt slot" ${at(ktTop-.06,.36)}></span>`}
+    else if(!o.hideKt&&c.kt)kt=`<span class="kt" ${at(ktTop,.36)}>${esc(c.kt)}</span>`;
+    const ns=no[ix]?`<span class="no">${no[ix].map(n=>`<i>${n}</i>`).join('')}</span>`:'';
+    return `<${tag} class="${cls}" ${tag==='button'?`data-cell="${ix}" aria-label="${esc(c.k)}"`:''} style="height:${h.toFixed(2)}em"><span class="g">${isB?'<span class="blank">□</span>':esc(c.k)}</span>`+
+      (rb?`<span class="ok rb" ${at(rbTop,.4)}>${esc(rb)}</span>`:'')+(ok?`<span class="ok${qm?' qm':''}" ${at(okTop,.4)}>${esc(ok)}</span>`:'')+(l?`<span class="ol${qm?' qm':''}" ${at(olTop,.4)}>${esc(l)}</span>`:'')+kt+ns+pu+`</${tag}>`;
+  }).join('');
+  const k=Math.max(22,Math.min(48,420/tot));
+  return `<div class="sheet"><div class="kb" style="font-size:${k.toFixed(1)}px"><div class="col">${cells}</div></div>${o.kd?`<p class="kd">${esc(s.kd)}</p>`:''}</div>`+
+    (s.src?`<p class="src">出典：${esc(s.src)}</p>`:'');
+}
+/* 問題をつくる */
+function canDo(type,it){if(type==='kubetsu')return !!it.kb;if(type==='yomi')return !it.ny;return true}
+function makeQ(type,it){
+  if(!canDo(type,it))type=pick(['yomi','imi','shu','kd','yaku','jun'].filter(t=>canDo(t,it)));
+  const s=S[it.si],L=lab(it),q={type,si:it.si,n:it.n,ks:it.ks,k:it.t};
+  if(type==='yomi'){q.p=`朱の字「${L}」の読み方は？`;q.opts=shuf([it.rd,...others(READS,it.rd,[]).slice(0,3)]);q.a=it.rd}
+  if(type==='imi'){q.p=`この文の「${L}」の意味は？`;q.opts=shuf([it.mn,...others(MEANS,it.mn,MEQ).slice(0,3)]);q.a=it.mn}
+  if(type==='shu'){q.p=`この文の「${L}」の部分は、どの種類？`;q.hint='訳：'+s.tr;q.opts=shuf([it.kd,...others(KINDS,it.kd,[]).slice(0,3)]);q.a=it.kd}
+  if(type==='jun'){q.p='読む順に、字をタップしよう。';q.hint='読まない字（置き字）はタップしません。';q.a=s.q.map(x=>x[0]).join(',')}
+  if(type==='kd'){q.p='正しい書き下し文は？';q.opts=shuf([s.kd,...s.kn]);q.a=s.kd}
+  if(type==='yaku'){q.p='この文の現代語訳として正しいものは？';q.opts=shuf([s.tr,...s.tn]);q.a=s.tr}
+  if(type==='kubetsu'){const a=chars(it);const pool=POOL[a.length]||[];const rev=[...a].reverse().join('');const ds=[];if(rev!==a&&pool.includes(rev))ds.push(rev);others(pool,a,EQ).forEach(x=>{if(ds.length<3&&!ds.includes(x))ds.push(x)});q.p='□に入る形は？';q.hint='訳：'+s.tr;q.opts=shuf([a,...ds]);q.a=a}
+  if(type==='ten'){
+    if(it.okx<0||Math.random()<.5){q.sub='kaeri';q.p='書き下し文に合うように、返り点をつけよう。';q.hint=s.kd;q.a=s.c.map(c=>c.p?'':(c.kt||'')).join(',');q.user={};q.mark='レ'}
+    else{const c=s.c[it.okx];q.sub='okuri';q.okx=it.okx;q.p=`「${c.k}」の送り仮名として正しいものは？`;q.hint=(it.okh?it.okh+'　':'')+'訳：'+s.tr;q.opts=shuf([c.r,...it.oka]).map(r=>c.k+r);q.a=c.k+c.r}
+  }
+  return q;
+}
+function itemsFor(ch,type){let a=ch==='mix'?ITEMS:ITEMS.filter(x=>x.t===ch);if(type&&type!=='any'){const b=a.filter(x=>canDo(type,x));if(b.length)a=b}return a}
+function weakPick(n){
+  const out=[];const rv=shuf(D.rv).slice(0,2);rv.forEach(r=>out.push(makeQ(r.t,ITEMS[r.n]||pick(ITEMS))));
+  const w=ITEMS.map(it=>{const a=acc(it.t);return{it,w:a.n?1.2-a.r/a.n:1.4}});
+  while(out.length<n){let t=Math.random()*w.reduce((a,b)=>a+b.w,0);const x=w.find(v=>(t-=v.w)<=0)||w[0];out.push(makeQ(pick(T).id,x.it))}
+  return out;
+}
+function startQuiz(mode,list){st.quiz={mode,list,n:0,right:0,ans:null,res:[]};st.v='quiz';render()}
+function record(q,ok){
+  const s=D.st[q.k]=D.st[q.k]||{};const v=s[q.type]=s[q.type]||[0,0];v[1]++;if(ok)v[0]++;
+  const t=today();if(!D.days.includes(t))D.days.push(t);D.days=D.days.slice(-400);
+  const r=D.rv.find(x=>x.n===q.n&&x.t===q.type);
+  if(!ok){if(r)r.c=0;else D.rv.push({n:q.n,t:q.type,c:0})}
+  else if(r){r.c++;if(r.c>=2)D.rv=D.rv.filter(x=>x!==r)}
+  save();
+}
+function answer(val){
+  const z=st.quiz,q=z.list[z.n];if(z.ans!==null)return;
+  z.ans=val;const ok=String(val)===String(q.a);if(ok)z.right++;z.res.push({k:q.k,ok,type:q.type});record(q,ok);render();
+}
+/* 画面 */
+function vHome(){
+  const tiles=CH.map(k=>{const a=acc(k);const g=a.p===null?'':a.p>=85?'g3':a.p>=60?'g2':'g1';return `<button class="tile ${g}" data-learn="${k}"><span class="k${w2(k)}">${k}</span><span class="y">${TL[k].rd}</span><span class="p">${a.p===null?'まだ':a.p+'%'}</span></button>`}).join('');
+  let tot=0,r=0;CH.forEach(k=>{const a=acc(k);tot+=a.n;r+=a.r});
+  return `<div class="two"><section><h2>10の形の進み具合</h2><div class="board">${tiles}</div>
+  <div class="keys"><span style="--c:var(--ok)">85%以上</span><span style="--c:var(--kin)">60〜84%</span><span style="--c:var(--shu)">60%未満</span><span style="--c:var(--line)">まだ解いていない</span></div>
+  <p class="note">形をタップすると「まなぶ」でその形の説明と例文が見られます。</p></section>
+  <section class="panel"><h2>今日の5問</h2><p class="lead">まちがえた問題と、苦手な形から出します。</p><button class="big" data-act="today">今日の5問をはじめる</button>
+  <div class="stats"><div class="stat"><b>${streak()}</b><span>連続日数</span></div><div class="stat"><b>${tot?Math.round(r/tot*100)+'%':'―'}</b><span>正答率</span></div><div class="stat"><b>${D.rv.length}</b><span>復習リスト</span></div></div>
+  ${D.rv.length?`<button class="btn" style="width:100%;margin-top:12px" data-act="review">復習リストだけ解く（${D.rv.length}問）</button>`:''}</section></div>`;
+}
+function vLearn(){
+  const k=st.ch,t=TL[k];const its=ITEMS.filter(x=>x.t===k);
+  const tabs=CH.map(c=>`<button class="chip kj${w2(c)}" aria-pressed="${c===k}" data-ch="${c}">${c}</button>`).join('');
+  const pats=[...new Set(its.map(x=>x.pat))].filter(p=>p!==k);
+  const kind=PAT[k]?PAT[k][2]:'';
+  return `<div class="chips" style="margin-bottom:14px">${tabs}</div>
+  <div class="two"><section class="stack"><div class="panel"><div class="card"><span class="k${w2(k)}">${k}</span><span class="r">${t.rd}</span><span class="m">${t.mn}　<span class="tag">${kind}</span></span><span class="n">${t.n}</span></div>
+  ${pats.length?`<div class="box"><h3>この例文に出てくる仲間</h3><ul class="go">${pats.map(p=>`<li><b style="color:var(--shu)">${esc(p)}</b>＝${esc(PAT[p][0])}（${esc(PAT[p][1])}）</li>`).join('')}</ul></div>`:''}
+  <div class="row" style="margin-top:14px"><button class="btn pri" data-drillch="${k}">「${k}」のドリル（10問）</button></div></div>
+  <div class="panel"><h3>仮定の種類</h3><ul class="go">${KINDS.map(x=>`<li><b>${x}</b>：${esc(KIND_NOTE[x])}</li>`).join('')}</ul></div></section>
+  <section class="ex"><h2>例文（${its.length}）</h2>${its.map(it=>{const s=S[it.si],n=it.n;const e=st.ex[n]||{ok:true,kt:true,no:false,kd:false,imi:true,yk:true};const lit=st.anim&&st.anim.n===n?st.anim:null;
+    const no=lit?s.q.slice(0,lit.step+1).reduce((m,[ix],j)=>{(m[ix]=m[ix]||[]).push(j+1);return m},{}):null;
+    return `<div>${sheet(s,{hl:it.ks,hideOk:!e.ok,hideKt:!e.kt,showNo:e.no,kd:e.kd,no:no||undefined,lit:lit?s.q[lit.step][0]:undefined})}
+    <div class="togs">${[['ok','送り仮名'],['kt','返り点'],['no','読む順番'],['kd','書き下し文'],['imi','意味'],['yk','口語訳']].map(([f,nm])=>`<button class="tog" aria-pressed="${e[f]}" data-tog="${n}:${f}">${nm}</button>`).join('')}<button class="btn pri" data-anim="${n}">読む順に光らせる</button></div>
+    ${e.no||lit?`<p class="order">読む順番：${orderText(s,it.ks)}</p>`:''}${e.imi?`<div class="box"><h3>意味</h3>${imiHtml(it)}${s.note?`<p class="note" style="margin-top:6px">${esc(s.note)}</p>`:''}</div>`:''}${e.yk?`<div class="box"><h3>口語訳</h3><p>${esc(s.tr)}</p></div>`:''}</div>`}).join('')}</section></div>`;
+}
+function vDrill(){
+  return `<div class="two"><section class="panel stack"><div><h2>ドリル</h2><p class="lead">形と問題の型を選んで10問。</p></div>
+  <div><h3>形</h3><div class="chips"><button class="chip" aria-pressed="${st.dch==='mix'}" data-dch="mix">ミックス</button>${CH.map(c=>`<button class="chip kj${w2(c)}" aria-pressed="${st.dch===c}" data-dch="${c}">${c}</button>`).join('')}</div></div>
+  <div><h3>問題の型</h3><div class="chips"><button class="chip" aria-pressed="${st.dt==='any'}" data-dt="any">おまかせ</button>${T.map(t=>`<button class="chip" aria-pressed="${st.dt===t.id}" data-dt="${t.id}">${t.n}<small style="color:var(--sub)">・${t.lv}</small></button>`).join('')}</div></div>
+  <button class="big" data-act="drill">10問はじめる</button></section>
+  <section><h2>問題の型</h2><div class="scroll"><table><thead><tr><th>型</th><th>やること</th><th>レベル</th></tr></thead><tbody>
+  ${[['読み方','朱の字の読みを選ぶ'],['意味','朱の字の意味を選ぶ'],['仮定の種類','順接の仮定・逆接の仮定・逆接の確定から選ぶ'],['読む順番','字を読む順にタップ'],['書き下し','正しい書き下し文を選ぶ'],['現代語訳','正しい訳を選ぶ'],['似た形の区別','□に入る字を訳から選ぶ（「もし」の如か「たとえ」の縦か、など）'],['返り点・送り仮名','返り点を置く／送り仮名を選ぶ']].map((r,i)=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${T[i].lv}</td></tr>`).join('')}
+  </tbody></table></div></section></div>`;
+}
+function vTest(){
+  const last=D.last;
+  return `<div class="two"><section class="panel"><h2>まとめテスト</h2><p class="lead">10の形すべてから、8つの型をまぜて20問。終わると形ごとの結果が出ます。</p><button class="big" data-act="test">20問はじめる</button></section>
+  <section><h2>前回の結果</h2>${last?`<p>${esc(last.d)}　<b>${last.r} / ${last.n}</b>問正解</p>`:'<p class="lead">まだ受けていません。</p>'}</section></div>`;
+}
+function vRec(){
+  const rows=CH.map(k=>{const a=acc(k);const col=a.p===null?'var(--line)':a.p>=85?'var(--ok)':a.p>=60?'var(--kin)':'var(--shu)';return `<tr><td class="kj">${k}</td><td>${TL[k].rd}</td><td><div class="meter"><i style="width:${a.p||0}%;background:${col}"></i></div></td><td class="n">${a.p===null?'―':a.p+'%'}</td><td class="n">${a.n}回</td></tr>`}).join('');
+  const trs=T.map(t=>{const a=accType(t.id);return `<tr><td>${t.n}</td><td>${t.lv}</td><td class="n">${a.p===null?'―':a.p+'%'}</td><td class="n">${a.n}回</td></tr>`}).join('');
+  const weak=CH.map(k=>({k,a:acc(k)})).filter(x=>x.a.n>=3).sort((a,b)=>a.a.p-b.a.p).slice(0,3).filter(x=>x.a.p<85);
+  return `<div class="two"><section><h2>形ごとの正答率</h2><div class="scroll"><table><tbody>${rows}</tbody></table></div></section>
+  <section class="stack"><div class="panel"><h2>苦手な形</h2>${weak.length?`<div class="chips">${weak.map(x=>`<button class="chip kj${w2(x.k)}" data-drillch="${x.k}">${x.k}</button>`).join('')}</div><p class="note">タップするとその形のドリルが始まります。</p>`:'<p class="lead">3回以上解いた形のうち、85%未満の形がここに出ます。</p>'}
+  <div class="stats"><div class="stat"><b>${streak()}</b><span>連続日数</span></div><div class="stat"><b>${D.days.length}</b><span>学習した日</span></div><div class="stat"><b>${D.rv.length}</b><span>復習リスト</span></div></div></div>
+  <div><h2>型ごとの正答率</h2><div class="scroll"><table><tbody>${trs}</tbody></table></div></div>
+  <div><button class="btn" data-act="reset">${st.reset?'もう一度押すと記録を消します':'記録を消す'}</button><p class="note">記録はこの端末のブラウザだけに保存されます。名前などは保存しません。</p></div></section></div>`;
+}
+function vQuiz(){
+  const z=st.quiz;
+  if(z.n>=z.list.length){
+    const by={};z.res.forEach(r=>{const v=by[r.k]=by[r.k]||[0,0];v[1]++;if(r.ok)v[0]++});
+    return `<section class="panel"><h2>${z.mode==='test'?'まとめテスト':'おつかれさま'}　${z.right} / ${z.list.length}問正解</h2>
+    <div class="res">${Object.entries(by).map(([k,v])=>`<div class="tile ${v[0]===v[1]?'g3':v[0]/v[1]>=.6?'g2':'g1'}" data-learn="${k}"><span class="k${w2(k)}">${k}</span><span class="p">${v[0]} / ${v[1]}</span></div>`).join('')}</div>
+    <div class="row" style="margin-top:14px"><button class="btn pri" data-go="home">ホームへ</button>${D.rv.length?`<button class="btn" data-act="review">復習リストを解く（${D.rv.length}問）</button>`:''}</div></section>`;
+  }
+  const q=z.list[z.n],s=S[q.si],it=ITEMS[q.n],done=z.ans!==null,ok=done&&String(z.ans)===String(q.a);
+  let so={hl:q.ks};
+  if(!done){
+    if(q.type==='jun')so={hl:q.ks,tap:1,hideKt:false,no:(z.taps||[]).reduce((m,ix,n)=>{(m[ix]=m[ix]||[]).push(n+1);return m},{})};
+    if(q.type==='kubetsu')so={hl:q.ks,blank:q.ks};
+    if(q.type==='ten'&&q.sub==='kaeri')so={hl:q.ks,tap:1,user:q.user};
+    if(q.type==='ten'&&q.sub==='okuri')so={hl:q.ks,qmark:q.okx};
+  }else so={hl:q.ks,showNo:true,kd:true};
+  const big=q.type==='kubetsu';
+  let body='';
+  if(q.opts){body=`<div class="opts${big?' k4':''}">${q.opts.map(o=>{let c='opt'+(big?' kj':'');if(done){if(o===q.a)c+=' right';else if(o===z.ans)c+=' wrong'}return `<button class="${c}" data-opt="${esc(o)}">${esc(o)}</button>`}).join('')}</div>`}
+  if(q.type==='jun'&&!done){const t=z.taps||[];body=`<div class="seq">${t.map(ix=>`<span>${esc(s.c[ix].k)}</span>`).join('')||'<small style="font:15px sans-serif;color:var(--sub)">ここに順番が並びます</small>'}</div><div class="row"><button class="btn" data-act="undo">1つ戻す</button><span class="note" style="margin:0">${t.length} / ${s.q.length}</span></div>`}
+  if(q.type==='ten'&&q.sub==='kaeri'&&!done){body=`<p class="note" style="margin-top:0">印を選んでから、字をタップして置きます。</p><div class="chips">${MARKS.map(m=>`<button class="chip" aria-pressed="${q.mark===m}" data-mark="${m}">${m==='×'?'消す':m}</button>`).join('')}</div><button class="btn pri" style="margin-top:12px" data-act="checkten">答え合わせ</button>`}
+  let fb='';
+  if(done){
+    let right='';
+    if(q.type==='ten'&&q.sub==='kaeri')right='本文の返り点で確かめよう。';
+    if(q.type==='kubetsu')right=`正解は「${esc(q.a)}」。`;
+    fb=`<div class="fb ${ok?'good':'bad'}"><b class="h">${ok?'正解':'もう一度確認しよう'}</b>${right?`<p>${right}</p>`:''}
+    <p>${expl(it)}</p>
+    <p class="order">読む順番：${orderText(s,q.ks)}</p><p>口語訳：${esc(s.tr)}</p>${imiHtml(it)}${s.note?`<p>${esc(s.note)}</p>`:''}
+    <button class="btn pri" style="margin-top:10px" data-act="next">${z.n+1<z.list.length?'次の問題':'結果を見る'}</button></div>`;
+  }
+  return `<div class="two"><section>${sheet(s,so)}</section>
+  <section><div class="qhead"><span><span class="tag">${TN[q.type].n}</span> ${TN[q.type].lv}</span><span>${z.n+1} / ${z.list.length}</span></div><div class="bar"><i style="width:${z.n/z.list.length*100}%"></i></div>
+  <p class="q">${esc(q.p)}${q.hint?`<small>${esc(q.hint)}</small>`:''}</p>${body}${fb}</section></div>`;
+}
+function render(){
+  const V={home:vHome,learn:vLearn,drill:vDrill,test:vTest,rec:vRec,quiz:vQuiz};
+  $('view').innerHTML=V[st.v]();
+  document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===(st.v==='quiz'?'':st.v)?'page':'false'));
+}
+function go(v){st.v=v;st.reset=false;stopAnim();render();window.scrollTo(0,0)}
+function stopAnim(){if(st.anim){clearInterval(st.anim.t);st.anim=null}}
+function drillList(ch,type){const its=itemsFor(ch,type);return Array.from({length:10},()=>makeQ(type==='any'?pick(T).id:type,pick(its)))}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,[data-learn]');if(!b)return;const d=b.dataset;const z=st.quiz;
+  if(d.go)return go(d.go);
+  if(d.learn){st.ch=d.learn;return go('learn')}
+  if(d.ch){st.ch=d.ch;stopAnim();return render()}
+  if(d.tog){const[n,f]=d.tog.split(':');const e2=st.ex[n]=st.ex[n]||{ok:true,kt:true,no:false,kd:false,imi:true,yk:true};e2[f]=!e2[f];stopAnim();return render()}
+  if(d.anim){const n=+d.anim,si=ITEMS[n].si;stopAnim();st.anim={n,step:0};st.anim.t=setInterval(()=>{if(!st.anim)return;if(st.anim.step>=S[si].q.length-1){clearInterval(st.anim.t);st.anim.t=null;return}st.anim.step++;render()},800);return render()}
+  if(d.dch){st.dch=d.dch;return render()}
+  if(d.dt){st.dt=d.dt;return render()}
+  if(d.drillch){st.dch=d.drillch;st.dt='any';return startQuiz('drill',drillList(st.dch,'any'))}
+  if(d.act==='today')return startQuiz('today',weakPick(5));
+  if(d.act==='review'){const l=shuf(D.rv).slice(0,10).map(r=>makeQ(r.t,ITEMS[r.n]||pick(ITEMS)));return startQuiz('review',l)}
+  if(d.act==='drill')return startQuiz('drill',drillList(st.dch,st.dt));
+  if(d.act==='test'){const its=shuf(CH).flatMap(k=>{const a=shuf(ITEMS.filter(x=>x.t===k));return [a[0],a[1%a.length]]});const ts=shuf([...T,...T,...T].map(t=>t.id)).slice(0,its.length);return startQuiz('test',its.map((it,i)=>makeQ(ts[i],it)))}
+  if(d.act==='reset'){if(!st.reset){st.reset=true;return render()}D={st:{},rv:[],days:[]};save();st.reset=false;return render()}
+  if(!z)return;
+  const q=z.list[z.n];
+  if(d.act==='next'){if(z.n+1>=z.list.length&&z.mode==='test'){D.last={d:today(),r:z.right,n:z.list.length};save()}z.n++;z.ans=null;z.taps=[];render();window.scrollTo(0,0);return}
+  if(d.opt!==undefined)return answer(d.opt);
+  if(d.mark){q.mark=d.mark;return render()}
+  if(d.act==='undo'){(z.taps||[]).pop();return render()}
+  if(d.act==='checkten'){const v=S[q.si].c.map((c,ix)=>c.p?'':(q.user[ix]||'')).join(',');return answer(v)}
+  if(d.cell!==undefined&&z.ans===null){const ix=+d.cell;
+    if(q.type==='jun'){z.taps=z.taps||[];z.taps.push(ix);if(z.taps.length>=S[q.si].q.length)return answer(z.taps.join(','));return render()}
+    if(q.type==='ten'){if(q.mark==='×')delete q.user[ix];else q.user[ix]=q.mark;return render()}
+  }
+});
+render();
+}
+
+</script>
+
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})</script>
+</body>
+</html>
