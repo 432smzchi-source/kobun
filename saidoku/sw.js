@@ -1,5 +1,5 @@
 /* 再読文字トレーニング：一度ネットで開いたあとは、電波がなくても開けるようにする */
-const P='saidoku-',V=P+'v1',FONTS=P+'fonts-v1';
+const P='saidoku-',V=P+'v2',FONTS=P+'fonts-v1';
 const SCOPE=new URL('./',self.location).href;
 const HOME=SCOPE,FILES=['apple-touch-icon.png','icon-192.png','favicon-32.png'].map(f=>new URL(f,SCOPE).href);
 /* この仕組みが受け持つのは、このフォルダの直下のファイルだけ（もう一方のアプリには触らない） */

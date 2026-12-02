@@ -187,19 +187,31 @@ function sheet(s,o={}){
   let tot=0;
   const cells=s.c.map((c,ix)=>{
     if(c.p)return '';
-    const nx=s.c[ix+1];const pu=nx&&nx.p?`<span class="pu" aria-label="${nx.p}">${PUNC[nx.p]||''}</span>`:'';
+    const nx=s.c[ix+1];
     const hideK=o.hideOk||ix===o.blank;
     const qm=ix===o.qmark;
     const r=hideK?'':qm?'？':(c.r||''),l=hideK?'':qm?'？':(c.l||'');
-    const h=Math.max(1.35,.45+Math.max(r.length,l.length)*.43);tot+=h;
+    /* 位置はすべて字の大きさ(1em)で計る。字は0.08〜1.08em。
+       読み仮名（ひらがな）は字の右横のまん中、送り仮名（カタカナ）は字の右下から、
+       左の送り仮名は字の左下から、返り点はその下（左の送り仮名がなければ字の左下） */
+    const K=.42,m=r.match(/^[ぁ-ゖー]+/),rb=m?m[0]:'',ok=r.slice(rb.length);
+    const rbTop=rb?Math.max(.08,.58-rb.length*K/2):0,rbEnd=rb?rbTop+rb.length*K:0;
+    const okTop=Math.max(.74,rbEnd),okEnd=ok?okTop+ok.length*K:0;
+    const olTop=.74,olEnd=l?olTop+l.length*K:0;
+    const hasKt=!!(o.user||(!o.hideKt&&c.kt));
+    const ktTop=l?olEnd+.04:.7,ktEnd=hasKt?ktTop+.42:0;
+    const puTop=Math.max(1.02,okEnd?okEnd+.02:0,rb&&!ok?rbEnd:0);
+    const pu=nx&&nx.p?`<span class="pu" style="top:${puTop.toFixed(2)}em" aria-label="${nx.p}">${PUNC[nx.p]||''}</span>`:'';
+    const h=Math.max(1.35,rbEnd+.1,okEnd+.1,olEnd+.1,ktEnd+.08,pu?puTop+.36:0);tot+=h;
     const tag=o.tap&&!c.p?'button':'div';
     const cls=['c',c.s&&ix!==o.blank?'sai':'',c.x?'x':'',o.lit===ix?'lit':'',(o.picked||[]).includes(ix)?'pick':''].join(' ');
+    const at=(t,f)=>`style="top:${(t/f).toFixed(2)}em"`;
     let kt='';
-    if(o.user){const u=o.user[ix];kt=u?`<span class="kt u">${esc(u)}</span>`:`<span class="kt slot"></span>`}
-    else if(!o.hideKt&&c.kt)kt=`<span class="kt">${esc(c.kt)}</span>`;
+    if(o.user){const u=o.user[ix];kt=u?`<span class="kt u" ${at(ktTop,.36)}>${esc(u)}</span>`:`<span class="kt slot" ${at(ktTop-.06,.36)}></span>`}
+    else if(!o.hideKt&&c.kt)kt=`<span class="kt" ${at(ktTop,.36)}>${esc(c.kt)}</span>`;
     const ns=no[ix]?`<span class="no">${no[ix].map(n=>`<i>${n}</i>`).join('')}</span>`:'';
     return `<${tag} class="${cls}" ${tag==='button'?`data-cell="${ix}" aria-label="${esc(c.k)}"`:''} style="height:${h.toFixed(2)}em"><span class="g">${ix===o.blank?'<span class="blank">□</span>':esc(c.k)}</span>`+
-      (r?`<span class="ok${qm?' qm':''}">${esc(r)}</span>`:'')+(l?`<span class="ol${qm?' qm':''}">${esc(l)}</span>`:'')+kt+ns+pu+`</${tag}>`;
+      (rb?`<span class="ok rb" ${at(rbTop,.4)}>${esc(rb)}</span>`:'')+(ok?`<span class="ok${qm?' qm':''}" ${at(okTop,.4)}>${esc(ok)}</span>`:'')+(l?`<span class="ol${qm?' qm':''}" ${at(olTop,.4)}>${esc(l)}</span>`:'')+kt+ns+pu+`</${tag}>`;
   }).join('');
   const k=Math.max(24,Math.min(48,420/tot));
   return `<div class="sheet"><div class="kb" style="font-size:${k.toFixed(1)}px"><div class="col">${cells}</div></div>${o.kd?`<p class="kd">${esc(s.kd)}</p>`:''}</div>`+
