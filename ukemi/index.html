@@ -176,7 +176,7 @@ const KEY='ukemi-train-v1';
 let D={st:{},rv:[],days:[]};
 try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.st)D=Object.assign(D,v)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
-const st={v:'home',ch:'何',ex:{},dch:'mix',dt:'any',quiz:null,anim:null,reset:false};
+const st={v:'home',ch:CH[0],ex:{},dch:'mix',dt:'any',quiz:null,anim:null,reset:false};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
