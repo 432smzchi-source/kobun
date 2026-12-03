@@ -182,6 +182,8 @@ function orderText(s){return s.q.map(([ix,sec])=>{const c=s.c[ix];return c.s?`<b
 /* 縦書きの本文 */
 /* 句読点は前の字の右下に置く（フォントに左右されないよう図で描く） */
 const PUNC={'。':'<svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>','、':'<svg viewBox="0 0 10 10"><path d="M2.6 2.2 Q5.8 4 7.6 7.4 Q7.9 8.3 7 8.2 Q5.6 6.6 2.2 3.1 Q1.9 2.3 2.6 2.2Z" fill="currentColor"/></svg>'};
+/* 「一レ」「上レ」など二字の返り点は、縦にくっつけて並べる */
+const ktV=s=>[...s].map(esc).join('<br>');
 function sheet(s,o={}){
   const no=o.no||(o.showNo?nos(s):{});
   let tot=0;
@@ -199,7 +201,8 @@ function sheet(s,o={}){
     const okTop=Math.max(.74,rbEnd),okEnd=ok?okTop+ok.length*K:0;
     const olTop=.74,olEnd=l?olTop+l.length*K:0;
     const hasKt=!!(o.user||(!o.hideKt&&c.kt));
-    const ktTop=l?olEnd+.04:.7,ktEnd=hasKt?ktTop+.42:0;
+    const ktS=o.user?(o.user[ix]||''):(!o.hideKt&&c.kt)||'',ktN=Math.max(1,[...ktS].length);
+    const ktTop=l?olEnd+.04:.7,ktEnd=hasKt?ktTop+.42+.36*(ktN-1):0;
     const puTop=Math.max(1.02,okEnd?okEnd+.02:0,rb&&!ok?rbEnd:0);
     const pu=nx&&nx.p?`<span class="pu" style="top:${puTop.toFixed(2)}em" aria-label="${nx.p}">${PUNC[nx.p]||''}</span>`:'';
     const h=Math.max(1.35,rbEnd+.1,okEnd+.1,olEnd+.1,ktEnd+.08,pu?puTop+.36:0);tot+=h;
@@ -207,8 +210,8 @@ function sheet(s,o={}){
     const cls=['c',c.s&&ix!==o.blank?'sai':'',c.x?'x':'',o.lit===ix?'lit':'',(o.picked||[]).includes(ix)?'pick':''].join(' ');
     const at=(t,f)=>`style="top:${(t/f).toFixed(2)}em"`;
     let kt='';
-    if(o.user){const u=o.user[ix];kt=u?`<span class="kt u" ${at(ktTop,.36)}>${esc(u)}</span>`:`<span class="kt slot" ${at(ktTop-.06,.36)}></span>`}
-    else if(!o.hideKt&&c.kt)kt=`<span class="kt" ${at(ktTop,.36)}>${esc(c.kt)}</span>`;
+    if(o.user){const u=o.user[ix];kt=u?`<span class="kt u" ${at(ktTop,.36)}>${ktV(u)}</span>`:`<span class="kt slot" ${at(ktTop-.06,.36)}></span>`}
+    else if(!o.hideKt&&c.kt)kt=`<span class="kt" ${at(ktTop,.36)}>${ktV(c.kt)}</span>`;
     const ns=no[ix]?`<span class="no">${no[ix].map(n=>`<i>${n}</i>`).join('')}</span>`:'';
     return `<${tag} class="${cls}" ${tag==='button'?`data-cell="${ix}" aria-label="${esc(c.k)}"`:''} style="height:${h.toFixed(2)}em"><span class="g">${ix===o.blank?'<span class="blank">□</span>':esc(c.k)}</span>`+
       (rb?`<span class="ok rb" ${at(rbTop,.4)}>${esc(rb)}</span>`:'')+(ok?`<span class="ok${qm?' qm':''}" ${at(okTop,.4)}>${esc(ok)}</span>`:'')+(l?`<span class="ol${qm?' qm':''}" ${at(olTop,.4)}>${esc(l)}</span>`:'')+kt+ns+pu+`</${tag}>`;
