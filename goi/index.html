@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>漢字の語彙トレーニング 第4週〜第5週</title>
+<meta name="claude:search" content="日本語を学ぶ人のための漢字語彙の練習アプリ。意味は中国語と英語で表示。日ごとの単語カード、読みクイズ、意味クイズ、練習問題、復習とまとめの問題に取り組める。スマホで使える単語帳とドリルのような画面。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1a24);--ink:light-dark(#14212e,#e8f1f7);--sub:light-dark(#5a6b7a,#9db2c2);--sky:#2b9fd6;--skyd:light-dark(#1d7fb0,#7cc8ee);--band:light-dark(#2b9fd6,#123a52);--card:light-dark(#f2f8fc,#162837);--line:light-dark(#d5e5ef,#24435a);--acc:#ff7a1a;--ok:light-dark(#0f8a4b,#4fd38c);--ng:light-dark(#d23a2a,#ff8a7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;min-height:44px}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--band);color:#fff;padding:18px 0 14px}
+header h1{font-size:clamp(24px,5vw,36px);line-height:1.1;margin:0 0 4px;font-weight:900}
+header p{margin:0;opacity:.9;font-size:14px}
+.days{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scroll-snap-type:x mandatory}
+.days button{flex:none;scroll-snap-align:start;background:rgba(255,255,255,.16);color:#fff;border-radius:22px;padding:6px 14px;font-size:15px;font-weight:700;white-space:nowrap}
+.days button[aria-pressed=true]{background:#fff;color:#14212e}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.tabs button{border:2px solid var(--line);border-radius:12px;padding:4px 14px;font-weight:700;font-size:15px}
+.tabs button[aria-pressed=true]{border-color:var(--sky);background:var(--sky);color:#fff}
+.info{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--sub);font-size:14px;margin-bottom:8px}
+</style>
+<header><div class="wrap">
+<h1>漢字の語彙トレーニング</h1>
+<p>第4週1日目〜第5週3日目（p.66〜89）・<span lang="zh-CN">汉字词汇练习</span></p>
+<div class="days" id="days"></div>
+</div></header>
+<main class="wrap">
+<div class="tabs" id="tabs"></div>
+<div class="info" id="info"></div>
+<style>
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px 18px;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}
+.big{font-size:clamp(44px,12vw,76px);font-weight:900;line-height:1.1}
+.rd{font-size:24px;color:var(--skyd);font-weight:700}
+.ex{font-size:19px}.en{color:var(--sub);font-size:16px}
+.zh{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",sans-serif;color:var(--ink)}.zhq{white-space:pre-line}
+.tag{display:inline-block;background:var(--acc);color:#fff;border-radius:8px;padding:0 8px;font-size:14px;font-weight:700}
+.kj{display:inline-block;border:2px solid var(--sky);color:var(--skyd);border-radius:8px;padding:0 8px;font-weight:900;font-size:15px}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.btn{border-radius:14px;padding:8px 18px;font-weight:700;background:var(--sky);color:#fff}
+.btn.o{background:none;border:2px solid var(--line);color:var(--ink)}
+.btn.g{background:var(--ok);color:#fff}.btn.r{background:var(--ng);color:#fff}
+.q{font-size:clamp(19px,4.5vw,23px);font-weight:700;text-align:left;width:100%}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;margin-top:6px}
+.opts button{border:2px solid var(--line);border-radius:14px;padding:10px;font-size:19px;font-weight:700;background:var(--bg);text-align:center}
+.opts.long{grid-template-columns:minmax(0,1fr)}.opts.long button{font-size:16px;text-align:left;font-weight:500}
+.opts button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--bg))}
+.opts button.ng{border-color:var(--ng);background:color-mix(in srgb,var(--ng) 15%,var(--bg))}
+.fb{width:100%;text-align:left;border-top:2px dashed var(--line);padding-top:10px;font-size:16px}
+.fb b.ok{color:var(--ok)}.fb b.ng{color:var(--ng)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;width:100%}.bar i{display:block;height:100%;background:var(--sky)}
+.list{width:100%;text-align:left;margin-top:12px}
+.list div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.list b{font-size:18px}
+footer{color:var(--sub);font-size:13px;padding:24px 0 40px}
+</style>
+<section id="stage" aria-live="polite"></section>
+<footer>カードで「覚えた」にした語と練習の記録は、この端末のブラウザにだけ保存されます。<br><span lang="zh-CN">学习记录只保存在这个浏览器里。</span></footer>
+</main>
+<script>
+// 第4週1日目〜第5週3日目（p.66〜89）の語彙データ
+// w: 語, r: 読み, ex: 例, en: 英訳, k: 見出し漢字, x: 関連語（任意）
+const DAYS = [
+{ id:"w4d1", week:4, day:1, title:"手分け・同い年・心地", page:"p.66–67", kanji:"手・同・心・分",
+  q:{text:"留学の（　　）は整っています。", a:"手はず", r:"てはず"},
+  words:[
+  {k:"手",w:"手口",r:"てぐち",ex:"犯行の手口",en:"way of committing a crime"},
+  {k:"手",w:"手本",r:"てほん",ex:"習字の手本",en:"calligraphy examples to practice"},
+  {k:"手",w:"手軽(な)",r:"てがる",ex:"手軽な料理",en:"quick and easy recipes"},
+  {k:"手",w:"手近(な)",r:"てぢか",ex:"手近な材料で作る",en:"cook with usual ingredients"},
+  {k:"手",w:"手ごろ(な)",r:"てごろ",ex:"手ごろな値段",en:"affordable price"},
+  {k:"手",w:"手引き",r:"てびき",ex:"海外旅行の手引き",en:"foreign guidebook"},
+  {k:"手",w:"手元",r:"てもと",ex:"それは、今、手元にない。",en:"I do not have it at the moment."},
+  {k:"手",w:"手分け(する)",r:"てわけ",ex:"手分けして探す",en:"spread out and search"},
+  {k:"手",w:"お手上げ",r:"おてあげ",ex:"こんなに景気が悪いとお手上げだ。",en:"I feel like giving up because the economy is so bad."},
+  {k:"手",w:"手中",r:"しゅちゅう",ex:"勝利を手中にする",en:"have victory in one's grasp"},
+  {k:"手",w:"先手",r:"せんて",ex:"先手を打つ",en:"forestall the enemy in the game"},
+  {k:"手",w:"右手(↔左手)",r:"みぎて（ひだりて）",ex:"右手の建物をごらんください。",en:"Please take a look at the building on your right-hand side."},
+  {k:"手",w:"入手(する)",r:"にゅうしゅ",ex:"情報を入手する",en:"obtain the information"},
+  {k:"手",w:"手はず",r:"てはず",ex:"手はずを整える",en:"make arrangements"},
+  {k:"手",w:"手がかり",r:"てがかり",ex:"事件の手がかり",en:"a clue for the case"},
+  {k:"同",w:"同上",r:"どうじょう",ex:"同上の理由により……（上に書いたことと同じという意味）",en:"due to the same reasons as above"},
+  {k:"同",w:"同一",r:"どういつ",ex:"同一にみる／同一人物",en:"consider as the same / same person"},
+  {k:"同",w:"同意",r:"どうい",ex:"同意を求める",en:"seek agreement"},
+  {k:"同",w:"同い年",r:"おないどし",ex:"彼と私は同い年だ。",en:"I am the same age as he is.",note:"言い方に注意"},
+  {k:"同",w:"同期",r:"どうき",ex:"彼は大学の同期生だ。",en:"He's a college classmate."},
+  {k:"同",w:"同調",r:"どうちょう",ex:"彼の提案に同調する。",en:"I concur with his suggestion."},
+  {k:"心",w:"心当たり",r:"こころあたり",ex:"その件については、心当たりがない。",en:"I have no idea what the case is about."},
+  {k:"心",w:"下心",r:"したごころ",ex:"下心がある",en:"have some secret intention"},
+  {k:"心",w:"野心",r:"やしん",ex:"野心がある",en:"have some ambition"},
+  {k:"心",w:"心地",r:"ここち",ex:"住み心地がいい",en:"be a comfortable place to live"},
+  {k:"心",w:"内心",r:"ないしん",ex:"内心、穏やかではない",en:"be feeling uneasy"},
+  {k:"心",w:"心中",r:"しんちゅう",ex:"心中を察する",en:"feel for ..."},
+  {k:"心",w:"心中(する)",r:"しんじゅう",ex:"心中を図る",en:"attempt suicide with one's lover",note:"読み方で意味が変わる"},
+  {k:"心",w:"心遣い",r:"こころづかい",ex:"親切な心遣い",en:"kind consideration"},
+  {k:"分",w:"塩分",r:"えんぶん",ex:"塩分を控える",en:"reduce one's salt intake",x:"水分（すいぶん）liquids"},
+  {k:"分",w:"分別(する)",r:"ぶんべつ",ex:"ゴミの分別",en:"sorting of garbage"},
+  {k:"分",w:"分別",r:"ふんべつ",ex:"分別のある人",en:"sensible person",note:"読み方で意味が変わる"},
+  {k:"分",w:"分野",r:"ぶんや",ex:"専門分野",en:"area of specialty"}
+  ],
+  ex1:[
+  {s:"息子もそのうち、物事の良し悪しの（　）がつくようになるだろう。",o:["分別","分野"],a:0,wr:"ふんべつ"},
+  {s:"田中さんの意見に全員が（　）した。",o:["同上","同意"],a:1},
+  {s:"彼は平気な顔をしているが、（　）は穏やかではない。",o:["内心","心地"],a:0},
+  {s:"これは、オークションで（　）した中古の冷蔵庫です。",o:["手中","入手"],a:1},
+  {s:"この掃除機は小さくて軽いので、（　）に持ち運べる。",o:["手ごろ","手軽"],a:1},
+  {s:"このメールの差出人には（　）がありません。",o:["心当たり","手がかり"],a:0}],
+  ex2:[
+  {s:"家族で（　）して、家中の掃除をした。",o:["手引き","手分け","手上げ","手はず"],a:1},
+  {s:"給料をもらっても、支払いが多くて、（　）にはいくらも残らない。",o:["手口","手近","手元","手中"],a:2}]
+},
+{ id:"w4d2", week:4, day:2, title:"気長・下火・上の空", page:"p.68–69", kanji:"気・上・下・回・出",
+  q:{text:"インフルエンザは今月に入って少し（　　）になった。", a:"下火", r:"したび"},
+  words:[
+  {k:"気",w:"水気",r:"みずけ",ex:"水気（＝水分）を切る",en:"remove the moisture"},
+  {k:"気",w:"人気",r:"ひとけ",ex:"人気のない通り",en:"a deserted street",note:"「にんき」と読むと別の意味"},
+  {k:"気",w:"寒気",r:"さむけ",ex:"寒気がする",en:"feel a chill"},
+  {k:"気",w:"気心",r:"きごころ",ex:"気心が知れる",en:"be a close friend"},
+  {k:"気",w:"正気",r:"しょうき",ex:"正気になる",en:"regain consciousness"},
+  {k:"気",w:"気合",r:"きあい",ex:"気合を入れる",en:"be fired up for"},
+  {k:"気",w:"気長",r:"きなが",ex:"気長に待つ",en:"wait patiently"},
+  {k:"上",w:"上向く",r:"うわむく",ex:"景気が上向く",en:"the economy is improving"},
+  {k:"上",w:"上回る",r:"うわまわる",ex:"出生率が予想を上回る",en:"the birth rate exceeds the expected rate",x:"↔下回る（したまわる）fall short"},
+  {k:"上",w:"上の空",r:"うわのそら",ex:"彼は上の空で、話を聞いていなかった。",en:"He was absent-minded and was not listening at all."},
+  {k:"上",w:"上書き(する)",r:"うわがき",ex:"データを上書きして保存する",en:"save it over the old data"},
+  {k:"下",w:"下味",r:"したあじ",ex:"塩こしょうで下味をつける",en:"flavor it with salt and pepper before cooking"},
+  {k:"下",w:"下地",r:"したじ",ex:"化粧の下地クリーム／彼は語学の下地がある。",en:"makeup base cream / He has a good grounding in the language."},
+  {k:"下",w:"下火",r:"したび",ex:"インフルエンザの流行が下火になってきた。",en:"The flu epidemic has calmed down."},
+  {k:"回",w:"回送(する)",r:"かいそう",ex:"バスが車庫に回送される",en:"out-of-service bus returns to the depot",x:"回送列車 out-of-service train"},
+  {k:"回",w:"回答(する)",r:"かいとう",ex:"アンケートに回答する",en:"fill out the questionnaire",x:"問題に解答（かいとう）する answer the question"},
+  {k:"回",w:"回り道(する)",r:"まわりみち",ex:"回り道をする",en:"make a detour"},
+  {k:"回",w:"遠回り(する)",r:"とおまわり",ex:"工事のせいで、遠回りした。",en:"I had to make a detour because of the road construction."},
+  {k:"回",w:"後回し",r:"あとまわし",ex:"食事は後回しにしよう。",en:"Let's put eating off until later."},
+  {k:"出",w:"出品(する)",r:"しゅっぴん",ex:"展覧会に出品する",en:"send some works to the art exhibition"},
+  {k:"出",w:"家出(する)",r:"いえで",ex:"家出する",en:"run away from home"},
+  {k:"出",w:"出産(する)",r:"しゅっさん",ex:"出産する",en:"give birth to a baby"},
+  {k:"出",w:"出生(する)",r:"しゅっせい／しゅっしょう",ex:"出生地／出生率",en:"place of birth / birth rate"},
+  {k:"出",w:"出題(する)",r:"しゅつだい",ex:"出題範囲",en:"sections that will be tested"},
+  {k:"出",w:"出動(する)",r:"しゅつどう",ex:"軍隊が出動する",en:"dispatch the armed forces"},
+  {k:"出",w:"出社(する)",r:"しゅっしゃ",ex:"出社する（＝出勤する）",en:"go to the office",x:"↔退社（たいしゃ）leave the office"},
+  {k:"出",w:"出世(する)",r:"しゅっせ",ex:"彼は順調に出世した。",en:"He rose in the company without much problem."}
+  ],
+  ex1:[
+  {s:"彼は面倒なことはいつも（　）にする。",o:["回り道","後回し"],a:1},
+  {s:"彼の（　）地は、青森です。",o:["出生","出産"],a:0},
+  {s:"息子はゲームに熱中していて、話しかけても（　）だ。",o:["上の空","遠回り"],a:0},
+  {s:"火事が発生して、消防車が（　）した。",o:["出動","出勤"],a:0},
+  {s:"しょうゆで（　）をつけておいたので、焼くだけですぐ食べられます。",o:["下地","下味"],a:1},
+  {s:"（　）のない公園で火事が起こった。",o:["水気","人気"],a:1}],
+  ex2:[
+  {s:"問い合わせに対する（　）がやっと届いた。",o:["回答","出題","回送","上書き"],a:0},
+  {s:"さあ、（　）を入れてがんばろう！",o:["気心","気合","気長","正気"],a:1}]
+},
+{ id:"w4d3", week:4, day:3, title:"目下・大家・万人", page:"p.70–71", kanji:"目・明・家・人・進・先",
+  q:{text:"（　　）、失業中なので、家計が苦しい。", a:"目下", r:"もっか"},
+  words:[
+  {k:"目",w:"目方",r:"めかた",ex:"目方（＝重さ、体重）を量る",en:"weigh"},
+  {k:"目",w:"目下",r:"もっか",ex:"目下、失業中である。",en:"I am currently unemployed.",x:"目下（めした）の人 a subordinate",note:"読み方で意味が変わる"},
+  {k:"目",w:"切れ目",r:"きれめ",ex:"肉に切れ目を入れる／文章の切れ目（＝区切り）",en:"score the meat / the end of a sentence"},
+  {k:"目",w:"目先",r:"めさき",ex:"目先の利益を追う",en:"try to gain an immediate profit"},
+  {k:"目",w:"大目",r:"おおめ",ex:"大目に見る",en:"overlook"},
+  {k:"明",w:"明白(な)",r:"めいはく",ex:"明白な証拠",en:"clear evidence"},
+  {k:"明",w:"声明",r:"せいめい",ex:"声明を発表する",en:"make a statement"},
+  {k:"明",w:"夜明け",r:"よあけ",ex:"夜明け（＝明け方）まで仕事をする／宇宙時代の夜明け",en:"work until dawn / dawn of the space era"},
+  {k:"明",w:"文明",r:"ぶんめい",ex:"古代文明",en:"ancient civilization"},
+  {k:"明",w:"明かす",r:"あかす",ex:"秘密を明かす／一夜を明かす",en:"confide a secret / stay up all night"},
+  {k:"家",w:"家計",r:"かけい",ex:"家計が苦しい",en:"have trouble making ends meet financially"},
+  {k:"家",w:"家業",r:"かぎょう",ex:"家業を継ぐ",en:"take over the family business"},
+  {k:"家",w:"家主",r:"やぬし",ex:"（＝貸家の所有者＝大家〈おおや〉）／（＝一家の主人）",en:"a landlord / the head of a family"},
+  {k:"家",w:"家来",r:"けらい",ex:"家来とその主人",en:"a servant and his master"},
+  {k:"家",w:"大家",r:"たいか",ex:"絵の大家",en:"a master painter",note:"「おおや」と読むと家主の意味"},
+  {k:"人",w:"社会人",r:"しゃかいじん",ex:"社会人になる",en:"become a member of society"},
+  {k:"人",w:"万人",r:"ばんにん",ex:"万人向けの製品",en:"a product that appeals to most people"},
+  {k:"人",w:"人目",r:"ひとめ",ex:"人目につく",en:"stand out"},
+  {k:"人",w:"住人",r:"じゅうにん",ex:"アパートの住人",en:"resident of an apartment"},
+  {k:"進",w:"進行(する)",r:"しんこう",ex:"調査が順調に進行している。",en:"There is progress in the investigation."},
+  {k:"進",w:"進出(する)",r:"しんしゅつ",ex:"海外に進出する",en:"advance into foreign markets"},
+  {k:"進",w:"進度",r:"しんど",ex:"学習の進度",en:"progress in one's studies"},
+  {k:"進",w:"行進(する)",r:"こうしん",ex:"大通りを行進する",en:"march on the main street"},
+  {k:"先",w:"先頭",r:"せんとう",ex:"先頭に立つ",en:"stand at the front of the line"},
+  {k:"先",w:"先行(する)",r:"せんこう",ex:"時代に先行する／先行発売",en:"be ahead of the times / a pre-release sale"},
+  {k:"先",w:"先着",r:"せんちゃく",ex:"先着10名様限り",en:"only the first 10 people who arrive"},
+  {k:"先",w:"先方",r:"せんぽう",ex:"先方（＝相手）の意見を聞く",en:"listen to the other party's opinion"}
+  ],
+  ex1:[
+  {s:"日本では、少子高齢化が（　）している。",o:["行進","進行"],a:1},
+  {s:"（　）の共通の願いは、健康であることだ。",o:["万人","社会人"],a:0},
+  {s:"政府が緊急（　）を発表した。",o:["進出","声明"],a:1},
+  {s:"車の中だと、（　）を気にせず大声で歌を歌える。",o:["人目","大目"],a:0},
+  {s:"その件に関しては、（　）検討しているところです。",o:["目下","目先"],a:0},
+  {s:"私が（　）に立って改革を成しとげるつもりです。",o:["先方","先頭"],a:1}],
+  ex2:[
+  {s:"住宅ローンが我が家の（　）を圧迫している。",o:["家業","家計","先方","住人"],a:1},
+  {s:"あの俳優は、実力より人気が（　）しているね。",o:["先行","先着","進行","進出"],a:0}]
+},
+{ id:"w4d4", week:4, day:4, title:"意図・終日・小売り", page:"p.72–73", kanji:"意・見・着・日・体・自・売・間",
+  q:{text:"最初に（　　）したこととは違う結果になった。", a:"意図", r:"いと"},
+  words:[
+  {k:"意",w:"意向",r:"いこう",ex:"先方の意向を聞く",en:"listen to what the other party intends to do"},
+  {k:"意",w:"意思",r:"いし",ex:"意思表示",en:"an expression of one's intentions",x:"意志（いし）が固い strong-willed"},
+  {k:"意",w:"意地",r:"いじ",ex:"意地を張る",en:"be stubborn",x:"意地っ張り（いじっぱり）stubborn person"},
+  {k:"意",w:"意図(する)",r:"いと",ex:"早期解散を意図する／意図的に",en:"plan to dissolve parliament earlier than expected / intentionally"},
+  {k:"見",w:"見地",r:"けんち",ex:"医学的見地から反対する",en:"object from a medical point of view"},
+  {k:"見",w:"会見(する)",r:"かいけん",ex:"記者会見",en:"press conference"},
+  {k:"見",w:"見通し",r:"みとおし",ex:"見通しの悪い道路／来年度の見通し",en:"a street with poor visibility / the forecast for next year",x:"見通す（みとおす）"},
+  {k:"見",w:"見下す",r:"みくだす",ex:"人を見下す",en:"look down on someone",note:"読み方に注意"},
+  {k:"見",w:"見下ろす",r:"みおろす",ex:"ビルの屋上から見下ろす",en:"look down from the top of a building"},
+  {k:"見",w:"見合わせる",r:"みあわせる",ex:"顔を見合わせる／出発を見合わせる",en:"exchange glances / postpone one's departure"},
+  {k:"着",w:"着手(する)",r:"ちゃくしゅ",ex:"新しい事業に着手する",en:"launch a new business"},
+  {k:"着",w:"着色(する)",r:"ちゃくしょく",ex:"着色料を使用する",en:"use coloring"},
+  {k:"着",w:"着目(する)",r:"ちゃくもく",ex:"子どもの個性に着目する",en:"focus on a child's originality"},
+  {k:"着",w:"着工(する)",r:"ちゃっこう",ex:"新ビルは来月着工する。",en:"The construction of the new building will start next month."},
+  {k:"日",w:"日中",r:"にっちゅう",ex:"日中は家にいない。",en:"No one is home during the day."},
+  {k:"日",w:"日夜",r:"にちや",ex:"日夜（＝昼も夜も）勉強する",en:"study day and night"},
+  {k:"日",w:"日々",r:"ひび",ex:"日々の暮らしに困る",en:"struggle with everyday life"},
+  {k:"日",w:"日ごろ",r:"ひごろ",ex:"日ごろの行い",en:"everyday conduct"},
+  {k:"日",w:"終日",r:"しゅうじつ",ex:"終日（＝一日中）パソコンに向かう",en:"work on the computer all day long"},
+  {k:"体",w:"物体",r:"ぶったい",ex:"なぞの物体",en:"a mysterious object"},
+  {k:"体",w:"立体",r:"りったい",ex:"立体的な絵",en:"a three-dimensional painting",x:"↔平面（へいめん）的な"},
+  {k:"体",w:"正体",r:"しょうたい",ex:"正体を現す",en:"reveal one's true self"},
+  {k:"自",w:"自立(する)",r:"じりつ",ex:"女性の自立",en:"women's independence"},
+  {k:"自",w:"自主",r:"じしゅ",ex:"自主的にトレーニングする（＝自主トレする）",en:"train of one's own free will"},
+  {k:"自",w:"自首(する)",r:"じしゅ",ex:"警察に自首する",en:"turn oneself in to the police"},
+  {k:"売",w:"小売り(する)",r:"こうり",ex:"これは小売りで5千円だ。",en:"This retails for five thousand yen."},
+  {k:"売",w:"前売り(する)",r:"まえうり",ex:"映画の前売り券を買う",en:"book a movie ticket"},
+  {k:"売",w:"売買(する)",r:"ばいばい",ex:"株を売買する",en:"trade stocks"},
+  {k:"間",w:"合間",r:"あいま",ex:"仕事の合間",en:"free time (from one's work)"},
+  {k:"間",w:"空間",r:"くうかん",ex:"狭い空間を利用する",en:"use a small space"},
+  {k:"間",w:"民間",r:"みんかん",ex:"民間企業",en:"a private enterprise"}
+  ],
+  ex1:[
+  {s:"嵐のため、電車のダイヤが（　）乱れた。",o:["日々","終日"],a:1},
+  {s:"これは、業者向けなので（　）はしません。",o:["前売り","小売り"],a:1},
+  {s:"こうなったら（　）でも完成させてみせよう。",o:["意地","意思"],a:0},
+  {s:"仕事の（　）に、お気に入りのコーヒーショップに立ち寄った。",o:["空間","合間"],a:1},
+  {s:"大雪なので、外出するのを（　）。",o:["見合わせた","見通した"],a:0},
+  {s:"彼は、いまだに親から（　）できていない。",o:["自主","自立"],a:1}],
+  ex2:[
+  {s:"湖で、（　）不明の生物が目撃された。",o:["物体","意図","正体","見通し"],a:2},
+  {s:"警察は、その事件の捜査に（　）した。",o:["着工","自主","会見","着手"],a:3}]
+},
+{ id:"w4d5", week:4, day:5, title:"世代・本場・作用", page:"p.74–75", kanji:"産・不・特・代・場・事・主・生・用・所",
+  q:{text:"このビルの（　　）者はだれですか。", a:"所有", r:"しょゆう"},
+  words:[
+  {k:"産",w:"産地",r:"さんち",ex:"リンゴの産地",en:"an apple producing area"},
+  {k:"産",w:"産出(する)",r:"さんしゅつ",ex:"石油産出国",en:"a petroleum producing country"},
+  {k:"産",w:"国産",r:"こくさん",ex:"国産車",en:"a domestic car",x:"国産品 a domestic product"},
+  {k:"産",w:"生産(する)",r:"せいさん",ex:"大量に生産する",en:"produce in large quantities"},
+  {k:"産",w:"名産",r:"めいさん",ex:"この地方の名産品",en:"noted product of this district"},
+  {k:"不",w:"不正(な)",r:"ふせい",ex:"不正な取り引き",en:"illegal dealing"},
+  {k:"不",w:"不通",r:"ふつう",ex:"音信不通",en:"hearing nothing from someone"},
+  {k:"不",w:"不明",r:"ふめい",ex:"行方不明",en:"missing"},
+  {k:"不",w:"不良",r:"ふりょう",ex:"不良少年",en:"a delinquent boy",x:"不良品 inferior goods"},
+  {k:"特",w:"特色",r:"とくしょく",ex:"特色を出す",en:"reveal the characteristics"},
+  {k:"特",w:"特産",r:"とくさん",ex:"この地方の特産物（＝名産）",en:"a special product from this district"},
+  {k:"特",w:"特集",r:"とくしゅう",ex:"特集記事",en:"a special feature article"},
+  {k:"特",w:"特有",r:"とくゆう",ex:"この地方特有の習慣",en:"customs peculiar to this district"},
+  {k:"代",w:"世代",r:"せだい",ex:"世代交代",en:"change of generations",x:"三世代 three generations"},
+  {k:"代",w:"代理",r:"だいり",ex:"社長の代理をする",en:"fill in for the president"},
+  {k:"代",w:"代用(する)",r:"だいよう",ex:"クッションを枕に代用する",en:"substitute a cushion for a pillow"},
+  {k:"場",w:"本場",r:"ほんば",ex:"イタリア料理を本場で学ぶ",en:"study Italian cooking at its origin"},
+  {k:"場",w:"市場",r:"しじょう",ex:"金融市場",en:"the financial market",x:"魚市場（うおいちば）the fish market"},
+  {k:"場",w:"立場",r:"たちば",ex:"苦しい立場",en:"a difficult situation"},
+  {k:"事",w:"行事",r:"ぎょうじ",ex:"学校行事に参加する",en:"attend school events"},
+  {k:"事",w:"人事",r:"じんじ",ex:"人事課",en:"the personnel section"},
+  {k:"事",w:"事前",r:"じぜん",ex:"事前に調べる",en:"examine beforehand"},
+  {k:"主",w:"主食",r:"しゅしょく",ex:"主食と副食",en:"staple foods and side dishes"},
+  {k:"主",w:"主体",r:"しゅたい",ex:"女性が主体の職場",en:"a company made up mainly of women"},
+  {k:"主",w:"主題",r:"しゅだい",ex:"映画の主題歌",en:"the theme song of a movie",x:"＝テーマ"},
+  {k:"生",w:"野生",r:"やせい",ex:"野生動物",en:"wild animals"},
+  {k:"生",w:"生理",r:"せいり",ex:"生理現象",en:"a physiological phenomenon"},
+  {k:"生",w:"生計",r:"せいけい",ex:"生計を立てる",en:"make a living"},
+  {k:"生",w:"生かす",r:"いかす",ex:"経験を生かす",en:"make use of one's experience"},
+  {k:"用",w:"作用(する)",r:"さよう",ex:"化学作用",en:"a chemical reaction",x:"副作用 side effects"},
+  {k:"用",w:"用品",r:"ようひん",ex:"スポーツ用品",en:"sporting goods",x:"学用品 stationery"},
+  {k:"所",w:"所有(する)",r:"しょゆう",ex:"この土地は私が所有している。",en:"I own this land."},
+  {k:"所",w:"長所",r:"ちょうしょ",ex:"長所と短所",en:"merits and demerits"}
+  ],
+  ex1:[
+  {s:"本日の講演の（　）は、エコロジーです。",o:["主体","主題"],a:1},
+  {s:"その国は、世界有数の石油（　）国である。",o:["所有","産出"],a:1},
+  {s:"父の（　）で市役所に介護保険の申請に行った。",o:["代用","代理"],a:1},
+  {s:"京都には、伝統的な年中（　）が多くあります。",o:["行事","人事"],a:0},
+  {s:"彼とは大学を卒業して以来、（　）不通です。",o:["音信","通信"],a:0},
+  {s:"会社の繁栄のために、（　）交代は避けられないだろう。",o:["世代","世間"],a:0}],
+  ex2:[
+  {s:"パイナップルは、ハワイの（　）物です。",o:["特有","特産","産出","特色"],a:1},
+  {s:"薬の（　）で、髪の毛が抜けてしまった。",o:["副作用","不良","生理","特色"],a:0}]
+},
+{ id:"w4d6", week:4, day:6, title:"新入り・本音・発足", page:"p.76–77", kanji:"国・新・土・業・音・発・風・春・台など",
+  q:{text:"何と言う？　組織や団体などが設立されて活動を始めること。", a:"発足", r:"ほっそく"},
+  words:[
+  {k:"国",w:"国民",r:"こくみん",ex:"国民の義務",en:"citizen's obligation"},
+  {k:"国",w:"国家",r:"こっか",ex:"国家試験",en:"a state examination"},
+  {k:"国",w:"国会",r:"こっかい",ex:"国会を解散する",en:"dissolve the Diet"},
+  {k:"国",w:"国有",r:"こくゆう",ex:"国有財産",en:"national property"},
+  {k:"国",w:"母国",r:"ぼこく",ex:"母国に帰る",en:"go back to one's home country"},
+  {k:"国",w:"帰国",r:"きこく",ex:"帰国子女",en:"returnee (school child)"},
+  {k:"国",w:"国土",r:"こくど",ex:"国土計画",en:"national land planning"},
+  {k:"新",w:"新入り",r:"しんいり",ex:"新入りの会員",en:"new member"},
+  {k:"新",w:"新入",r:"しんにゅう",ex:"新入生",en:"new student",x:"新入社員 new employee"},
+  {k:"新",w:"新人",r:"しんじん",ex:"新人歌手",en:"new singer"},
+  {k:"土",w:"土台",r:"どだい",ex:"家の土台",en:"the foundation of a house"},
+  {k:"土",w:"土手",r:"どて",ex:"土手を歩く",en:"walk on the river bank"},
+  {k:"土",w:"土砂",r:"どしゃ",ex:"土砂崩れが起きる",en:"a mudslide occurs"},
+  {k:"業",w:"業者",r:"ぎょうしゃ",ex:"旅行業者",en:"travel agent",x:"輸出業者 exporter"},
+  {k:"業",w:"事業",r:"じぎょう",ex:"事業を始める",en:"start a business",x:"社会事業 social work"},
+  {k:"業",w:"分業(する)",r:"ぶんぎょう",ex:"分業で仕事をする",en:"divide the work"},
+  {k:"音",w:"音色",r:"ねいろ",ex:"澄んだ音色",en:"a clear tone"},
+  {k:"音",w:"本音",r:"ほんね",ex:"本音と建前",en:"private intentions and public statements"},
+  {k:"発",w:"発足(する)",r:"ほっそく（はっそく）",ex:"組織が発足する",en:"found an organization"},
+  {k:"発",w:"自発",r:"じはつ",ex:"自発的に勉強する",en:"study on one's own initiative"},
+  {k:"風",w:"風習",r:"ふうしゅう",ex:"昔の風習を守る",en:"carry on practicing old customs"},
+  {k:"風",w:"風土",r:"ふうど",ex:"日本の風土",en:"the Japanese climate"},
+  {k:"春",w:"青春",r:"せいしゅん",ex:"青春時代",en:"young days"},
+  {k:"春",w:"思春期",r:"ししゅんき",ex:"思春期の少年少女",en:"teenagers"},
+  {k:"台",w:"台無し",r:"だいなし",ex:"雨で桜が台無しになる。",en:"The rain spoils the cherry blossoms."},
+  {k:"台",w:"台本",r:"だいほん",ex:"台本を読む",en:"read the script"},
+  {k:"他",w:"強行(する)",r:"きょうこう",ex:"増税を強行する",en:"enforce a tax increase"},
+  {k:"他",w:"正味",r:"しょうみ",ex:"正味8時間働く",en:"work a full eight hours"},
+  {k:"他",w:"有力(な)",r:"ゆうりょく",ex:"有力な政党",en:"a powerful political party"},
+  {k:"他",w:"早急(な)",r:"そうきゅう（さっきゅう）",ex:"早急に解決する",en:"be settled immediately"},
+  {k:"他",w:"思考",r:"しこう",ex:"思考力が低下する",en:"one's ability to think decreases"},
+  {k:"他",w:"口頭",r:"こうとう",ex:"口頭で報告する",en:"make an oral report"}
+  ],
+  ex1:[
+  {s:"次期社長は田中専務だろうという意見が（　）だ。",o:["正味","有力"],a:1},
+  {s:"川の（　）に沿って道路がある。",o:["土手","土台"],a:0},
+  {s:"酒の席で、つい（　）を打ち明けてしまった。",o:["本音","音色"],a:0},
+  {s:"今年度の（　）予算は、前年を上回った。",o:["国有","国家"],a:1},
+  {s:"新しいプロジェクトを（　）させた。",o:["発足","自発"],a:0},
+  {s:"2週間で10ヵ所も回るという無理なスケジュールを（　）した。",o:["強行","早急"],a:0}],
+  ex2:[
+  {s:"その銀行は、一時（　）された。",o:["所有化","国有化","母国化","国家化"],a:1},
+  {s:"その家は、崖が崩れて大量の（　）に埋まった。",o:["土砂","土台","土手","台本"],a:0}]
+},
+{ id:"w5d1", week:5, day:1, title:"身近・日取り・前置き", page:"p.84–85", kanji:"当・身・取・根・向・前",
+  q:{text:"（　　）だけで葬式を済ませた。", a:"身内", r:"みうち"},
+  words:[
+  {k:"当",w:"当日",r:"とうじつ",ex:"試験の当日",en:"the very day of the exam"},
+  {k:"当",w:"当番",r:"とうばん",ex:"掃除当番",en:"one's turn for cleaning"},
+  {k:"当",w:"当人",r:"とうにん",ex:"当人に確認する",en:"check with the very person"},
+  {k:"当",w:"当選(する)",r:"とうせん",ex:"選挙で当選する",en:"be elected in a public election",x:"↔落選（らくせん）"},
+  {k:"当",w:"見当",r:"けんとう",ex:"見当をつける",en:"guess"},
+  {k:"当",w:"正当(な)",r:"せいとう",ex:"正当な理由",en:"a proper reason",x:"正当化（せいとうか）justification"},
+  {k:"身",w:"身の上",r:"みのうえ",ex:"身の上相談",en:"consultation about one's personal affairs"},
+  {k:"身",w:"身の回り",r:"みのまわり",ex:"身の回りのもの",en:"one's personal belongings"},
+  {k:"身",w:"身軽(な)",r:"みがる",ex:"身軽な格好",en:"lightweight clothing"},
+  {k:"身",w:"身動き",r:"みうごき",ex:"身動きが取れない",en:"can't move"},
+  {k:"身",w:"身内",r:"みうち",ex:"身内だけで祝う",en:"have a family celebration"},
+  {k:"身",w:"身近(な)",r:"みぢか",ex:"身近な出来事",en:"common event"},
+  {k:"身",w:"身元",r:"みもと",ex:"身元保証人",en:"guarantor",x:"身元不明 being unidentified"},
+  {k:"身",w:"身分",r:"みぶん",ex:"身分が高い人",en:"person with a high social rank"},
+  {k:"身",w:"生身",r:"なまみ",ex:"生身の体",en:"a living being"},
+  {k:"身",w:"単身",r:"たんしん",ex:"単身赴任",en:"relocating to a new post and living apart from one's family"},
+  {k:"取",w:"取り分",r:"とりぶん",ex:"自分の取り分を主張する",en:"claim one's share"},
+  {k:"取",w:"下取り(する)",r:"したどり",ex:"車を下取りしてもらう",en:"trade one's old car in"},
+  {k:"取",w:"手取り",r:"てどり",ex:"給料の手取り額",en:"take-home pay"},
+  {k:"取",w:"日取り",r:"ひどり",ex:"結婚式の日取りを決める",en:"set a date for a wedding"},
+  {k:"取",w:"取材(する)",r:"しゅざい",ex:"事件を取材する",en:"gather information for an article at the scene"},
+  {k:"根",w:"根気",r:"こんき",ex:"根気がいる仕事",en:"job which requires perseverance"},
+  {k:"根",w:"根本的(な)",r:"こんぽんてき",ex:"根本的な誤り",en:"a fundamental mistake"},
+  {k:"根",w:"根回し(する)",r:"ねまわし",ex:"関係者に根回しする",en:"quietly solicit support for one's plan"},
+  {k:"向",w:"出向く",r:"でむく",ex:"現場に出向く",en:"go to the site"},
+  {k:"向",w:"前向き(な)",r:"まえむき",ex:"前向きに考える",en:"think positively"},
+  {k:"向",w:"表向き",r:"おもてむき",ex:"表向きの理由",en:"an official reason"},
+  {k:"向",w:"向上(する)",r:"こうじょう",ex:"学力が向上する",en:"academic skill improve",x:"↔低下（ていか）"},
+  {k:"前",w:"前置き(する)",r:"まえおき",ex:"前置きが長い",en:"the introduction is long"},
+  {k:"前",w:"前借り(する)",r:"まえがり",ex:"給料を前借りする",en:"get an advance against one's next month's salary",x:"↔前貸し（まえがし）"},
+  {k:"前",w:"前払い(する)",r:"まえばらい",ex:"料金を前払いする",en:"pay a fee in advance",x:"↔後払い（あとばらい）"},
+  {k:"前",w:"前科",r:"ぜんか",ex:"前科のある人",en:"person with a criminal record"},
+  {k:"前",w:"前途",r:"ぜんと",ex:"前途ある青年",en:"a promising youth"},
+  {k:"前",w:"前提",r:"ぜんてい",ex:"結婚を前提としてつき合う",en:"in a serious relationship"}
+  ],
+  ex1:[
+  {s:"彼は、（　）があるので、就職は難しいだろう。",o:["前借り","前科"],a:1},
+  {s:"（　）な理由がなく、この建物に入ることは禁止します。",o:["正当","根本的"],a:0},
+  {s:"公園で（　）のわからない遺体が見つかった。",o:["身元","生身"],a:0},
+  {s:"大地震が来るというので、とりあえず（　）のものだけを持って避難所に行った。",o:["身の回り","身の上"],a:0},
+  {s:"彼は（　）は普通の会社員だが、実は刑事です。",o:["表向き","前向き"],a:0},
+  {s:"古い車を（　）に出して新車を買いました。",o:["手取り","下取り"],a:1}],
+  ex2:[
+  {s:"新人タレントを売り出すためには、いろいろな（　）が必要だ。",o:["前置き","身動き","見当","根回し"],a:3},
+  {s:"あなたの給料は、税金を差し引いて、（　）でこの金額になります。",o:["日取り","手取り","下取り","前払い"],a:1}]
+},
+{ id:"w5d2", week:5, day:2, title:"和む・指図・公", page:"p.86–87", kanji:"和・実・公・連・図・告・記",
+  q:{text:"医者からガンの（　　）を受けた。", a:"告知", r:"こくち"},
+  words:[
+  {k:"和",w:"和風",r:"わふう",ex:"和風建築",en:"Japanese architecture",x:"↔洋風（ようふう）Western style"},
+  {k:"和",w:"和式",r:"わしき",ex:"和式トイレ",en:"Japanese style toilet",x:"↔洋式（ようしき）Western style"},
+  {k:"和",w:"温和(な)",r:"おんわ",ex:"温和な気候",en:"a mild climate",x:"温和な人 a gentle person"},
+  {k:"和",w:"調和(する)",r:"ちょうわ",ex:"よく調和する",en:"be well-matched"},
+  {k:"和",w:"和む",r:"なごむ",ex:"心が和む",en:"be heartwarming"},
+  {k:"実",w:"実態",r:"じったい",ex:"実態を調査する",en:"investigate an actual situation"},
+  {k:"実",w:"実業",r:"じつぎょう",ex:"実業家",en:"a business person, an industrialist"},
+  {k:"実",w:"誠実(な)",r:"せいじつ",ex:"誠実な人",en:"a sincere person"},
+  {k:"実",w:"真実",r:"しんじつ",ex:"真実を語る",en:"reveal the truth"},
+  {k:"実",w:"口実",r:"こうじつ",ex:"下手な口実",en:"a poor excuse"},
+  {k:"実",w:"切実",r:"せつじつ",ex:"切実な悩み",en:"a serious problem"},
+  {k:"実",w:"実入り",r:"みいり",ex:"実入りのいい商売",en:"a profitable business"},
+  {k:"公",w:"公正(な)",r:"こうせい",ex:"公正な取り引き",en:"fair deals"},
+  {k:"公",w:"公平(な)",r:"こうへい",ex:"公平に分ける",en:"share ... evenly"},
+  {k:"公",w:"公立",r:"こうりつ",ex:"公立の学校",en:"a school run by the public authorities",x:"↔私立（しりつ）"},
+  {k:"公",w:"公用",r:"こうよう",ex:"公用語",en:"an official language",x:"公用車 an official car"},
+  {k:"公",w:"公私",r:"こうし",ex:"公私混同する",en:"mix private and official matters"},
+  {k:"公",w:"主人公",r:"しゅじんこう",ex:"物語の主人公",en:"the main character in the story"},
+  {k:"公",w:"公",r:"おおやけ",ex:"事件が公になる",en:"make the crime public",x:"公の発表 an official announcement"},
+  {k:"連",w:"連休",r:"れんきゅう",ex:"3日間の連休／3連休",en:"a three-day holiday"},
+  {k:"連",w:"連帯",r:"れんたい",ex:"連帯責任",en:"collective responsibility"},
+  {k:"連",w:"連なる",r:"つらなる",ex:"渋滞で車が連なっている。",en:"Cars line up because of a traffic jam."},
+  {k:"連",w:"連ねる",r:"つらねる",ex:"リストに名前を連ねる",en:"be on a name list"},
+  {k:"図",w:"図案",r:"ずあん",ex:"図案を描く",en:"draw a design"},
+  {k:"図",w:"指図(する)",r:"さしず",ex:"あれこれ指図する",en:"give various directions"},
+  {k:"図",w:"合図",r:"あいず",ex:"合図を送る",en:"send a signal"},
+  {k:"告",w:"告知(する)",r:"こくち",ex:"ガンの告知をする",en:"notify a patient that he/she has cancer"},
+  {k:"告",w:"告白(する)",r:"こくはく",ex:"罪を告白する",en:"confess a sin"},
+  {k:"告",w:"予告(する)",r:"よこく",ex:"映画の予告",en:"a movie trailer"},
+  {k:"告",w:"告げる",r:"つげる",ex:"名前を告げる",en:"provide one's name"},
+  {k:"記",w:"手記",r:"しゅき",ex:"体験を手記にまとめる",en:"write about one's experiences in a book"},
+  {k:"記",w:"伝記",r:"でんき",ex:"伝記を読む",en:"read a biography"},
+  {k:"記",w:"記す",r:"しるす",ex:"名前を記す",en:"write one's name",x:"心に記す bear it in mind"}
+  ],
+  ex1:[
+  {s:"小さい輪がいくつも（　）ネックレス。",o:["連ねた","連なった"],a:1},
+  {s:"犯人の（　）どおり、犯行が行われてしまった。",o:["予告","口実"],a:0},
+  {s:"もらった報酬を全員で（　）分けた。",o:["公平に","連帯で"],a:0},
+  {s:"その店員は（　）対応をしてくれた。",o:["誠実に","真実に"],a:0},
+  {s:"彼は、母親に万引きをしてしまったことを（　）した。",o:["告白","告知"],a:0},
+  {s:"我々は、自然と（　）のとれた街づくりを目指している。",o:["温和","調和"],a:1}],
+  ex2:[
+  {s:"その俳優が実は結婚しているということが、先日、（　）になった。",o:["口実","公","告白","公用"],a:1},
+  {s:"彼は、入院中に書いた（　）をまとめて出版した。",o:["手記","告知","伝記","指図"],a:0}]
+},
+{ id:"w5d3", week:5, day:3, title:"砂利・間柄・説得", page:"p.88–89", kanji:"利・有・現・説・差・仕・柄・訳",
+  q:{text:"何と言う？　自分の失敗などを正当化するために事情を説明すること。", a:"言い訳", r:"いいわけ"},
+  answersNotInScan:true,
+  words:[
+  {k:"利",w:"利子／利息",r:"りし／りそく",ex:"銀行の利子",en:"bank interest"},
+  {k:"利",w:"利点",r:"りてん",ex:"A案には多くの利点がある。",en:"Plan A has a lot of merits."},
+  {k:"利",w:"砂利",r:"じゃり",ex:"砂利道",en:"a gravel road"},
+  {k:"利",w:"左利き",r:"ひだりきき",ex:"左利き",en:"left-handedness",x:"↔右利き（みぎきき）"},
+  {k:"有",w:"有望(な)",r:"ゆうぼう",ex:"有望な研究者",en:"a promising researcher"},
+  {k:"有",w:"有益(な)",r:"ゆうえき",ex:"有益な本／休暇を有益に使う／寄付金の有益な使い道",en:"a useful book / make good use of a holiday",x:"↔無益（むえき）"},
+  {k:"有",w:"有力(な)",r:"ゆうりょく",ex:"地域の有力者",en:"an influential person in the area"},
+  {k:"有",w:"私有",r:"しゆう",ex:"私有財産",en:"private property",x:"私有地 a private land"},
+  {k:"有",w:"有する",r:"ゆうする",ex:"権利を有する",en:"hold the rights to ..."},
+  {k:"現",w:"現行",r:"げんこう",ex:"現行犯",en:"a criminal taken in an act of crime"},
+  {k:"現",w:"現場",r:"げんば",ex:"工事現場",en:"a construction site"},
+  {k:"現",w:"現地",r:"げんち",ex:"現地に向かう",en:"go to the actual location"},
+  {k:"現",w:"出現(する)",r:"しゅつげん",ex:"UFOが出現する",en:"UFO appears"},
+  {k:"現",w:"再現(する)",r:"さいげん",ex:"事故の状況を再現する",en:"reenact the accident"},
+  {k:"説",w:"説得(する)",r:"せっとく",ex:"親を説得する",en:"persuade parents"},
+  {k:"説",w:"伝説",r:"でんせつ",ex:"伝説上の人物",en:"a legendary figure"},
+  {k:"説",w:"説く",r:"とく",ex:"教えを説く",en:"preach"},
+  {k:"差",w:"日差し",r:"ひざし",ex:"日差しが強い",en:"the sun is strong"},
+  {k:"差",w:"時差",r:"じさ",ex:"時差がある",en:"there's a time difference",x:"時差ぼけ jet lag"},
+  {k:"差",w:"点差",r:"てんさ",ex:"点差が開く",en:"the lead widens",x:"5点差 a 5-point difference"},
+  {k:"差",w:"指差す",r:"ゆびさす",ex:"家のほうを指差す",en:"point in the direction of the house"},
+  {k:"仕",w:"仕上げる",r:"しあげる",ex:"作品を仕上げる",en:"finish a piece of art",x:"仕上げ（N）a finish"},
+  {k:"仕",w:"仕入れる",r:"しいれる",ex:"商品を仕入れる",en:"stock goods",x:"仕入れ（N）stocking"},
+  {k:"仕",w:"仕切る",r:"しきる",ex:"部屋を仕切る",en:"subdivide a room",x:"宴会を仕切る control a party"},
+  {k:"仕",w:"仕組み",r:"しくみ",ex:"世の中の仕組み",en:"social system"},
+  {k:"仕",w:"仕える",r:"つかえる",ex:"神に仕える",en:"serve God"},
+  {k:"柄",w:"間柄",r:"あいだがら",ex:"親密な間柄",en:"very close relationship"},
+  {k:"柄",w:"事柄",r:"ことがら",ex:"重要な事柄",en:"a very important matter"},
+  {k:"柄",w:"人柄",r:"ひとがら",ex:"立派な人柄",en:"a wonderful person"},
+  {k:"訳",w:"直訳(する)",r:"ちょくやく",ex:"文章を直訳する",en:"do a literal translation of the sentence",x:"↔意訳（いやく）free translation"},
+  {k:"訳",w:"内訳",r:"うちわけ",ex:"請求書の内訳",en:"an itemized bill"},
+  {k:"訳",w:"言い訳(する)",r:"いいわけ",ex:"遅刻の言い訳をする",en:"give an excuse for being late"}
+  ],
+  ex1:[
+  {s:"会議で新しい製品の必要性を（　）。",o:["つかえた","といた"],a:1},
+  {s:"これは、本物を忠実に（　）した模型です。",o:["出現","再現"],a:1},
+  {s:"親に（　）されて、進学をあきらめた。",o:["言い訳","説得"],a:1},
+  {s:"魚市場で新鮮な魚介類を（　）。",o:["仕入れた","仕上げた"],a:0},
+  {s:"彼は、まじめで（　）の良い人物です。",o:["間柄","人柄"],a:1},
+  {s:"定期預金に少しだけ（　）がついた。",o:["利子","有益"],a:0}],
+  ex2:[
+  {s:"彼は、失敗するといつも見苦しい（　）ばかりする。",o:["説得","言い訳","内訳","事柄"],a:1},
+  {s:"最近は、情報という文字を（　）学部が多い。",o:["有する","仕切る","直訳する","指差す"],a:0}]
+}
+];
+
+// 7日目 復習（p.78–79）
+const REVIEW = [
+ {day:"1日目",s:"心の奥深くで思っていること。あまりいい意味には使わない",o:["心中","下心","内心"],a:1},
+ {day:"1日目",s:"解決する手段がまったくなく、どうにもならないこと",o:["お手上げ","手がかり","手はず"],a:0},
+ {day:"2日目",s:"社会的に高い身分や地位を得る",o:["出家する","出社する","出世する"],a:2},
+ {day:"2日目",s:"他の事に心が奪われて、その事に注意が向かない状態のこと",o:["上の空","上向き","下火"],a:0},
+ {day:"3日目",s:"一定の事項についての意見や意思を世間に対して発表すること",o:["出生","先行","声明"],a:2},
+ {day:"3日目",s:"新しい方面や分野に出て、活動領域を広げる",o:["行進する","進出する","進行する"],a:1},
+ {day:"4日目",s:"事情を考えて、実行をやめて様子を見る",o:["見通す","見合わせる","見下す"],a:1},
+ {day:"4日目",s:"世間一般の人々で、公の機関に属さない人",o:["公務員","国民","民間人"],a:2},
+ {day:"5日目",s:"ある物事が本式に行われている場所。また盛んに行われている所",o:["本場","生産地","名産地"],a:0},
+ {day:"5日目",s:"生きてゆくために必要で、すべての人の体に起きる現象のこと",o:["野生現象","生理現象","特有現象"],a:1},
+ {day:"6日目",s:"その土地や環境における地理的な特徴や性質のこと",o:["風土","国土","風習"],a:0},
+ {day:"6日目",s:"若く元気な時代で、主に青年時代を指す言葉",o:["世代","青春","新人"],a:1}
+];
+
+// もっと覚えよう（p.79）
+const MORE = [
+ {w:"合意",r:"ごうい",en:"agreement"},{w:"合体",r:"がったい",en:"union"},
+ {w:"文言",r:"もんごん",en:"wording"},{w:"小言",r:"こごと",en:"nagging"},
+ {w:"見聞",r:"けんぶん",en:"information"},{w:"見事",r:"みごと",en:"impressive"},
+ {w:"名声",r:"めいせい",en:"reputation"},{w:"名字",r:"みょうじ",en:"last name"},
+ {w:"日当",r:"にっとう",en:"daily allowance"},{w:"日向",r:"ひなた",en:"in the sun"},
+ {w:"大半",r:"たいはん",en:"mostly"},{w:"大手",r:"おおて",en:"major company"}
+];
+
+// まとめの問題（p.80–82）
+const MATOME = {
+ p1:[
+  {s:"このバッグは、財布を入れるのに（　）な大きさだ。",o:["心地","人気","手近","手ごろ"],a:3},
+  {s:"その会社は、この春、海外に（　）するらしい。",o:["自立","先着","先行","進出"],a:3},
+  {s:"彼は、（　）があって、大金持ちの彼女にアプローチした。",o:["心づかい","気心","内心","下心"],a:3},
+  {s:"警察は、犯人逮捕の（　）をつかんだようだ。",o:["心当たり","手がかり","手はず","見通し"],a:1},
+  {s:"彼は、親に言われたのではなく、（　）的に留学したいと言った。",o:["意地","意思","自発","自首"],a:2},
+  {s:"この病気（　）の症状は、下痢と吐き気です。",o:["特色","特有","主体","作用"],a:1},
+  {s:"長野県の（　）はりんごです。",o:["産地","産出","主食","名産"],a:3},
+  {s:"今度の展覧会には、この絵を（　）しよう。",o:["出品","代理","出生","用品"],a:0},
+  {s:"リストラされた彼は、今はコンビニのバイトで（　）を立てている。",o:["主体","生産","自立","生計"],a:3},
+  {s:"この地方では、正月に川で泳ぐという（　）がある。",o:["風習","意図","野心","特産"],a:0}],
+ p2:[
+  {w:"下火",o:["私は彼に好きだと言いたいが、下火がないのでなかなか言えない。","気持ちが下火になったので、落ち着いて試験を受けることができた。","貯金の額が下火になったので、不安になってきた。","ペットブームが最近下火になってきた。"],a:3},
+  {w:"台無し",o:["味付けを間違えてしまい、せっかくのシチューが台無しになってしまった。","先日買ったDVDプレーヤーは台無しの不良品だった。","俳優たちの演技のおかげで、監督は台無しにならなかった。","一生懸命勉強した結果が台無しで困った。"],a:0},
+  {w:"生かす",o:["節約をするのは、生活を生かした方法だ。","自分の意見を生かしたので、みんなに嫌われてしまった。","この経験を生かして、今後の仕事に役立ててください。","事業を生かしたから、彼が首になるはずはない。"],a:2},
+  {w:"目方",o:["彼の目方が不明なので、連絡することはできない。","人気歌手が人の目方を避けて裏口から帰っていった。","今後の政局がどうなるか、目方が付かない状況だ。","容器は商品の目方に含まれていません。"],a:3},
+  {w:"小売り",o:["これは原価は安いのに、小売り価格があまりに高い。","コンサートの小売り券を購入した。","無理な小売りで、もうけがなくなった。","新築の小売り住宅を購入した。"],a:0}],
+ p3:[
+  {s:"彼は、ある現象に【注意を向けて】、新しい発見をした。",o:["着目して","着手して","見合わせて","会見して"],a:0},
+  {s:"彼が来たら、すぐ出発できる【準備】は整っている。",o:["手はず","手引き","先手","手がかり"],a:0},
+  {s:"事故の影響で、バスのダイヤは【一日中】乱れた。",o:["日々","日中","終日","日夜"],a:2},
+  {s:"【その場】のもうけに目がくらんで株を売ってしまい、後でたいへん後悔した。",o:["人目","目先","目下","事前"],a:1},
+  {s:"学問でもスポーツでも【基礎】が大事だ。",o:["主体","本場","本音","土台"],a:3}]
+};
+// 中国語訳（教科書の訳を元に）。キー：日ID|語
+const ZH = {
+"w4d1":["犯罪手法","习字的字帖","简单的饭菜","用常见的材料做","合适的价格","海外旅行的介绍","那个，现在没在手头。","分头去找","如果景气这么差，真是束手无策。","胜利在握","先发制人","请看右手边的建筑物。","获取信息","做好安排","事件的线索","因同上理由……","同等看待／同一人物","征求同意","他和我年龄相同。","他是我大学同一届的同学。","我同意他的建议。","关于这件事，我毫无头绪。","另有企图","有野心","住着舒服","内心不平静","体察内心","企图自杀（殉情）","热心的关照","控制盐分（水分：水分）","垃圾分类","有辨别力的人","专业领域"],
+"w4d2":["去除水分","没有行人的道路","感觉发冷","了解脾气，知心","神志清醒","鼓足干劲儿","耐心等待","景气回升","出生率超过了预测（下回る：低于）","他心不在焉，没有听到谈话。","覆盖数据后保存","用盐和胡椒提前调味","化妆打底的乳霜／他有学习语言的基础。","流感势头减弱了。","巴士被开回了车库（回送列車：开回车库的列车）","回答问卷调查（解答：解答问题）","绕道","因施工而绕道。","吃饭往后推。","在展会上展出","离家出走","分娩","出生地／出生率","出题范围","军队出动","上班（退社：下班、退职）","他顺利地出人头地了。"],
+"w4d3":["称重量","目前正处于失业状态。（目下〈めした〉の人：晚辈）","在肉上面切上几刀／文章的段落","追求眼前利益","宽恕","明显的证据","发表声明","一直工作到天明／宇宙时代的黎明","古代文明","揭露秘密／过了一晚","家庭收支困难","继承家业","房东／一家之主","家臣和主人","绘画大家","成为社会人","面向大众的制品","被人看见，引人注目","公寓的住户","调查在顺利推进。","向海外发展","学习进度","在大马路上游行","站在前头","走在时代的前列／提前销售","仅限先到的10名","听取对方的意见"],
+"w4d4":["听取对方的意向","表明想法（意志が固い：意志坚定）","逞强，固执（意地っ張り：固执的人）","计划提前解散／有意地","从医学立场出发反对","记者招待会","看不清前方的道路／下年度的预测","小看人","从楼顶上往下看","面面相觑／推迟出发","着手新的事业","使用染料","着眼孩子的个性","新楼下个月动工。","白天没人在家。","夜以继日地学习","每日生活困顿","平时的行为","整天对着电脑","神秘物体","立体画（平面的：平面的）","现原形","女性的自立","自主训练","向警察自首","这个零售5千日元。","买电影的预售票","买卖股票","工作的余暇","利用狭小的空间","民间企业"],
+"w4d5":["苹果产地","石油产出国","国产车（国産品：国货）","大量生产","这个地方的名产","不正当交易","不通音信","去向不明","品行不端的少年（不良品：次品）","打出特色","这个地方的特产","专题报道","这个地方特有的习惯","世代交替（三世代：三代）","代理社长","用靠垫代替枕头","在当地学习意大利菜","金融市场（魚市場：鱼市）","困难的处境","参加学校活动","人事科","事先调查","主食和副食","女性为主体的职场","电影的主题歌","野生动物","生理现象","谋生","发挥经验","化学作用（副作用：副作用）","体育用品（学用品：学习用品）","这土地归我所有。","长处和短处"],
+"w4d6":["国民的义务","国家考试","解散国会","国有财产","回到祖国","归国子女","国土计划","新参加的会员","新生（新入社員：新职员）","新歌手","房子的地基","沿着河堤走","发生了塌方","旅游行业（輸出業者：出口行业）","开始事业（社会事業：社会事业）","分工来工作","清晰悦耳的音色","真心话和场面话","组织成立","自发地学习","保持以前的风俗","日本的风土","青春时代","思春期的少男少女","因下雨，樱花被糟蹋了。","读剧本","强行增税","实际工作8小时","有实力的政党","火速解决","思考能力低下","口头报告"],
+"w5d1":["考试当天","卫生值日","向本人确认","选举中当选（落選：落选）","预计，估计","正当理由（正当化：正当化）","商量个人问题","日常用品","轻便的打扮","动弹不得","只和亲人一起庆祝","身边的事情","身份保证人（身元不明：来历不明）","身份高的人","活着的肉体","单身赴任","主张自己应得的份额","用汽车以旧换新","工资净收入","决定婚礼的日期","采访事件","需要耐心的工作","根本性错误","事先和相关人员沟通","前去现场","积极地考虑","表面理由","学力提升（低下：下降）","开场白冗长","预支工资（前貸し：预借给）","预付费用（後払い：后付）","有前科的人","有前途的青年","以结婚为前提进行交往"],
+"w5d2":["日本式建筑（洋風：洋式）","日式厕所（洋式：西式）","温和的气候（温和な人：温和的人）","非常协调","心情平和","调查实情","实业家","诚实的人","说实情","拙劣的借口","迫切的烦恼","收入好的买卖","公正的交易","公平分配","公立学校（私立：私立）","官方语言（公用車：公车）","公私混淆","故事的主人公","事件公开（公の発表：官方发表）","三天连休","连带责任","因堵车汽车连成一串。","在名单上排列名字","描绘图案","作出各种指示","发出暗号，递眼色","告知患了癌症","坦白罪行","电影预告","告诉姓名","把体验总结在手记上","阅读传记","写下姓名（心に記す：记在心里）"],
+"w5d3":["银行利息","A方案有许多优点。","砂石路","左撇子（右利き：右撇子）","前途有望的研究者","有益的书／有效利用休假（無益：无益）","地域的有权势者","私有财产（私有地：私有土地）","拥有权利","现行犯","施工现场","去现场","出现UFO","再现事故情况","说服父母","传说中的人物","说教，讲解教义","日照强","有时差（時差ぼけ：时差没倒过来）","拉开了分数差距（5点差：5分的差距）","用手指着家的方向","完成作品（仕上げ：完成）","进货（仕入れ：采购）","把房间隔开（宴会を仕切る：负责安排宴会）","社会的构造","服侍神灵","亲密的关系","重要的事情","高尚的人品","直译文章（意訳：意译）","账单明细","辩解迟到的理由"]
+};
+const MOREZH=["达成协议","合为一体","词句","责备，唠叨","见闻","卓越，精彩","名声","姓","日薪","向阳处","大部分","大企业"];
+
+{
+const KEY="goi-w45-v1";
+let S={known:{},best:{}};
+try{const t=JSON.parse(localStorage.getItem(KEY)||"null");if(t)S=Object.assign(S,t)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const base=w=>w.replace(/\(.*?\)|（.*?）/g,"").replace(/↔.*/,"").trim();
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+DAYS.forEach(d=>d.words.forEach((w,i)=>w.zh=ZH[d.id][i]));MORE.forEach((m,i)=>m.zh=MOREZH[i]);
+const zh=s=>`<span class="zh" lang="zh-CN">${esc(s)}</span>`;
+const ALLW=DAYS.flatMap(d=>d.words.map(w=>Object.assign({day:d.id},w)));
+const findAll=t=>ALLW.filter(w=>base(w.w)===t||w.w.split("／").includes(t));
+const find=(t,r)=>{const a=findAll(t);return (r&&a.find(w=>w.r===r))||a[0]};
+const DLIST=[...DAYS.map(d=>({id:d.id,label:`${d.week}週${d.day}日目`})),{id:"rev",label:"4週7日目 復習・まとめ"}];
+const TABS={card:"単語カード",read:"読みクイズ",mean:"意味クイズ",ex:"練習問題",weak:"まだの語だけ"};
+const REVT={rev:"復習（説明に合う語）",more:"もっと覚えよう",m1:"まとめ 問題1",m2:"まとめ 問題2",m3:"まとめ 問題3"};
+let day=(location.hash.slice(1).match(/^(w[45]d\d|rev)$/)||[])[0]||"w4d1",tab=day==="rev"?"rev":"card",st={};
+const $=id=>document.getElementById(id);
+function drawNav(){
+ $("days").innerHTML=DLIST.map(d=>`<button data-d="${d.id}" aria-pressed="${d.id===day}">${d.label}</button>`).join("");
+ const t=day==="rev"?REVT:TABS;
+ $("tabs").innerHTML=Object.entries(t).map(([k,v])=>`<button data-t="${k}" aria-pressed="${k===tab}">${v}</button>`).join("");
+ const D=DAYS.find(x=>x.id===day);
+ if(D){const n=D.words.filter(w=>S.known[D.id+":"+w.w]).length;
+  $("info").innerHTML=`<span><span class="kj">${esc(D.kanji)}</span>　${esc(D.title)}（${D.page}）</span><span>覚えた ${n}/${D.words.length}${S.best[D.id+":ex"]!=null?`・練習の最高 ${S.best[D.id+":ex"]}/8`:""}</span>`}
+ else $("info").innerHTML=`<span>復習（p.78–79）・まとめの問題（p.80–82）</span><span>${S.best["m:all"]!=null?`まとめの最高 ${S.best["m:all"]}/20`:""}</span>`;
+}
+function go(){st={};drawNav();({card,read:quizR,mean:quizM,ex:exer,weak:card,rev,more,m1:mq,m2:mq,m3:mq})[tab]()}
+// ---- 単語カード
+function card(){
+ const D=DAYS.find(x=>x.id===day);
+ if(!st.list){st.list=tab==="weak"?D.words.filter(w=>!S.known[D.id+":"+w.w]):D.words.slice();st.i=0;st.open=false}
+ if(!st.list.length){$("stage").innerHTML=`<div class="card"><div class="q" style="text-align:center">この日の語は全部「覚えた」になっています。</div><div class="row"><button class="btn" data-a="reset">記録を消してやり直す</button></div></div>`;return}
+ if(st.i>=st.list.length){$("stage").innerHTML=`<div class="card"><div class="big">おつかれさま</div><div class="en">${st.list.length}語を見ました。</div><div class="row"><button class="btn" data-a="again">もう一度</button><button class="btn o" data-a="tab:read">読みクイズへ</button></div></div>`;return}
+ const w=st.list[st.i];
+ $("stage").innerHTML=`<div class="bar"><i style="width:${st.i/st.list.length*100}%"></i></div>
+ <div class="card" data-a="flip" role="button" tabindex="0" aria-label="カードをめくる">
+  <span class="kj">${esc(w.k)}</span>
+  <div class="big">${esc(w.w)}</div>
+  ${st.open?`<div class="rd">${esc(w.r)}</div><div class="ex">${esc(w.ex)}</div><div class="en">${zh(w.zh)}<br>${esc(w.en)}</div>${w.x?`<div class="en">関連：${esc(w.x)}</div>`:""}${w.note?`<span class="tag">${esc(w.note)}</span>`:""}`:`<div class="en">タップして読みと意味を見る</div>`}
+ </div>
+ <div class="row"><button class="btn o" data-a="prev">← 前</button>${st.open?`<button class="btn r" data-a="no">まだ</button><button class="btn g" data-a="yes">覚えた</button>`:`<button class="btn" data-a="flip">めくる</button>`}<span class="en" style="align-self:center">${st.i+1}/${st.list.length}</span></div>`;
+}
+// ---- クイズ共通
+function makeQ(kind){
+ const D=DAYS.find(x=>x.id===day),pool=D.words;
+ return shuf(pool).map(w=>{
+  const key=kind==="read"?"r":"w";
+  const others=shuf(pool.filter(o=>o!==w&&o[key]!==w[key])).slice(0,3);
+  const o=shuf([w,...others]);
+  return {kind,w,s:kind==="read"?w.w:w.zh+"\n"+w.en,o:o.map(x=>kind==="read"?x.r:x.w),a:o.indexOf(w)};
+ });
+}
+function quiz(title){
+ if(st.i>=st.qs.length){const n=st.ok;$("stage").innerHTML=`<div class="card"><div class="big">${n}/${st.qs.length}</div><div class="en">${title}の結果</div>${st.miss.length?`<div class="list">${st.miss.map(w=>`<div><b>${esc(w.w)}</b><span>${esc(w.r)}・${zh(w.zh)}・${esc(w.en)}</span></div>`).join("")}</div>`:""}<div class="row"><button class="btn" data-a="again">もう一度</button></div></div>`;return}
+ const q=st.qs[st.i],long=q.o.some(x=>x.length>12);
+ $("stage").innerHTML=`<div class="bar"><i style="width:${st.i/st.qs.length*100}%"></i></div>
+ <div class="card"><div class="en">${q.lead||""}</div><div class="q zhq" style="text-align:center;font-size:${q.kind==="read"?"clamp(40px,11vw,64px)":"22px"}">${esc(q.s)}</div>
+ <div class="opts ${long?"long":""}">${q.o.map((x,i)=>`<button data-o="${i}" class="${st.done?(i===q.a?"ok":i===st.pick?"ng":""):""}" ${st.done?"disabled":""}>${esc(x)}</button>`).join("")}</div>
+ ${st.done?`<div class="fb">${st.pick===q.a?'<b class="ok">正解！</b>':'<b class="ng">ざんねん</b>'}　${q.w?`<b>${esc(q.w.w)}</b>（${esc(q.w.r)}）${esc(q.w.ex)} — ${zh(q.w.zh)}　${esc(q.w.en)}`:esc(q.note||"")}</div><div class="row"><button class="btn" data-a="next">次へ →</button></div>`:""}
+ </div>`;
+}
+function quizR(){if(!st.qs){st.qs=makeQ("read").map(q=>Object.assign(q,{lead:"読み方は？ 读音是什么？"}));st.i=0;st.ok=0;st.miss=[]}quiz("読みクイズ")}
+function quizM(){if(!st.qs){st.qs=makeQ("mean").map(q=>Object.assign(q,{lead:"この意味の語は？ 哪个词是这个意思？"}));st.i=0;st.ok=0;st.miss=[]}quiz("意味クイズ")}
+// ---- 練習問題
+function exQ(e,lead){
+ const fill=e.s.replace("（　）",`【${e.o[e.a]}】`);
+ const w=find(base(e.o[e.a]),e.wr);
+ const opt=e.o.map(o=>{const f=[...new Set(findAll(base(o)).map(x=>x.r))];return f.length?`${o}（${f.join("・")}）`:o}).join("／");
+ return {s:e.s,o:e.o,a:e.a,lead,note:`${fill}　選択肢：${opt}${w?`　— ${w.w}: ${w.zh}／${w.en}`:""}`};
+}
+function exer(){
+ const D=DAYS.find(x=>x.id===day);
+ if(!st.qs){st.qs=[...D.ex1.map(e=>exQ(e,"練習Ⅰ　正しいほうを選びなさい")),...D.ex2.map(e=>exQ(e,"練習Ⅱ　（　）に入るものを一つ選びなさい")),{s:D.q.text,o:shuf([D.q.a,...shuf(D.words.map(w=>base(w.w)).filter(x=>x!==D.q.a)).slice(0,3)]),lead:"今日の一問（ページ上のQ）"}];
+  const L=st.qs[8];L.a=L.o.indexOf(D.q.a);L.note=`答え：${D.q.a}（${D.q.r}）`;st.i=0;st.ok=0;st.miss=[];st.rec=D.id+":ex"}
+ quizEx("練習問題");
+}
+function quizEx(title){
+ if(st.i>=st.qs.length){const n=st.ok;if(st.rec){const b=S.best[st.rec];const sc=st.rec==="m:all"?n:Math.min(n,8);S.best[st.rec]=b==null?sc:Math.max(b,sc);save();drawNav()}
+  $("stage").innerHTML=`<div class="card"><div class="big">${n}/${st.qs.length}</div><div class="en">${title}の結果</div><div class="row"><button class="btn" data-a="again">もう一度</button></div></div>`;return}
+ const q=st.qs[st.i],long=q.o.some(x=>x.length>10);
+ $("stage").innerHTML=`<div class="bar"><i style="width:${st.i/st.qs.length*100}%"></i></div>
+ <div class="card"><div class="en" style="align-self:flex-start">${esc(q.lead)}</div><div class="q">${esc(q.s)}</div>
+ <div class="opts ${long?"long":""}">${q.o.map((x,i)=>`<button data-o="${i}" class="${st.done?(i===q.a?"ok":i===st.pick?"ng":""):""}" ${st.done?"disabled":""}>${q.num?i+1+"　":""}${esc(x)}</button>`).join("")}</div>
+ ${st.done?`<div class="fb">${st.pick===q.a?'<b class="ok">正解！</b>':'<b class="ng">ざんねん</b>'}　${esc(q.note)}</div><div class="row"><button class="btn" data-a="next">次へ →</button></div>`:""}</div>`;
+}
+// ---- 復習・まとめ
+function rev(){if(!st.qs){st.qs=REVIEW.map(r=>{const w=find(base(r.o[r.a]).replace(/する$/,""));return{s:r.s,o:r.o,a:r.a,lead:`復習 ${r.day}　説明に最も合う言葉は？`,note:`答え：${r.o[r.a]}${w?`（${w.r}）${w.zh}`:""}`}});st.i=0;st.ok=0}quizEx("復習")}
+function mq(){
+ if(!st.qs){
+  const p1=MATOME.p1.map((e,i)=>Object.assign(exQ(e,`問題1　[${i+1}]（　）に入れるのに最もよいもの`),{num:1}));
+  const p2=MATOME.p2.map((e,i)=>({s:`「${e.w}」の使い方として最もよいもの`,o:e.o,a:e.a,num:1,lead:`問題2　[${i+11}]`,note:`正しい文：${e.o[e.a]}`}));
+  const p3=MATOME.p3.map((e,i)=>{const w=find(base(e.o[e.a]).replace(/して$/,""));return{s:e.s,o:e.o,a:e.a,num:1,lead:`問題3　[${i+16}]【　】の言葉に意味が最も近いもの`,note:`答え：${e.o[e.a]}${w?`（${w.r}）— ${w.zh}／${w.en}`:""}`}});
+  st.qs=tab==="m1"?p1:tab==="m2"?p2:p3;st.i=0;st.ok=0;
+ }
+ quizEx(REVT[tab]);
+}
+function more(){
+ $("stage").innerHTML=`<div class="card"><div class="q" style="text-align:center">初級漢字で書く難しい言葉　読み方に注意！</div><div class="list">${MORE.map(m=>`<div><b>${esc(m.w)}</b><span><span class="rd" style="font-size:18px">${esc(m.r)}</span>　${zh(m.zh)}　${esc(m.en)}</span></div>`).join("")}</div></div>`;
+}
+// ---- 操作
+document.addEventListener("click",ev=>{
+ const b=ev.target.closest("[data-d],[data-t],[data-a],[data-o]");if(!b)return;
+ if(b.dataset.d){day=b.dataset.d;tab=day==="rev"?"rev":"card";history.replaceState(null,"","#"+day);go();return}
+ if(b.dataset.t){tab=b.dataset.t;go();return}
+ if(b.dataset.o!=null&&!st.done){st.pick=+b.dataset.o;st.done=true;const q=st.qs[st.i];if(st.pick===q.a)st.ok++;else if(q.w)st.miss.push(q.w);
+  (q.kind?quiz:quizEx)(q.kind==="read"?"読みクイズ":q.kind?"意味クイズ":"");return}
+ const a=b.dataset.a;if(!a)return;
+ if(a==="flip"){st.open=!st.open;card()}
+ else if(a==="prev"){st.i=Math.max(0,st.i-1);st.open=false;card()}
+ else if(a==="yes"||a==="no"){const w=st.list[st.i];S.known[day+":"+w.w]=a==="yes";save();st.i++;st.open=false;drawNav();card()}
+ else if(a==="next"){st.i++;st.done=false;const q=st.qs[st.i-1];(q.kind?quiz:quizEx)(tab==="read"?"読みクイズ":tab==="mean"?"意味クイズ":tab==="ex"?"練習問題":REVT[tab]||"")}
+ else if(a==="again")go();
+ else if(a==="reset"){DAYS.find(x=>x.id===day).words.forEach(w=>delete S.known[day+":"+w.w]);save();go()}
+ else if(a.startsWith("tab:")){tab=a.slice(4);go()}
+});
+document.addEventListener("keydown",ev=>{if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches(".card[data-a=flip]")){ev.preventDefault();st.open=!st.open;card()}});
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(DLIST.some(d=>d.id===h)&&h!==day){day=h;tab=day==="rev"?"rev":"card";go()}});
+go();
+}
+</script>
+</body>
+</html>
